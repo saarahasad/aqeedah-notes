@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tawhid — Revision Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --ink: #1a1410;
+    --parchment: #faf7f2;
+    --parchment-dark: #f0ebe0;
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --red: #9b2226;
+    --blue: #1d3557;
+    --blue-light: #457b9d;
+    --text: #2c2416;
+    --text-muted: #7a6e5e;
+    --border: rgba(201,168,76,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--parchment);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 10% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(45,106,79,0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px 40px;
+    z-index: 1;
+  }
+
+  .header-ornament {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+
+  header h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  header p {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+
+  .header-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto 0;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    animation: fadeDown 0.6s ease 0.4s both;
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 16px 18px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    width: 44px;
+    height: 44px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .section-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-gold { background: var(--gold); }
+  .dot-green { background: var(--green-light); }
+  .dot-red { background: var(--red); }
+  .dot-blue { background: var(--blue-light); }
+
+  .card p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  /* ── 3-COL GRID ── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .cat-card {
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+
+  .cat-card.rub { background: linear-gradient(135deg, #1d3557, #457b9d); color: white; }
+  .cat-card.rub::before { background: white; }
+  .cat-card.ulu { background: linear-gradient(135deg, #9b2226, #e63946); color: white; }
+  .cat-card.ulu::before { background: white; }
+  .cat-card.asma { background: linear-gradient(135deg, #2d6a4f, #52b788); color: white; }
+  .cat-card.asma::before { background: white; }
+
+  .cat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .cat-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    opacity: 0.85;
+    margin-bottom: 10px;
+  }
+
+  .cat-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .cat-q {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0.75;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  @media (max-width: 600px) {
+    .pillars { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .pillar {
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .pillar-icon { font-size: 2rem; margin-bottom: 8px; }
+  .pillar-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .pillar-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    background: var(--gold-dim);
+    border-radius: 0 10px 10px 0;
+    margin: 20px 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .quote-source {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* ── VERSE ── */
+  .verse {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    color: var(--green);
+    font-style: italic;
+    margin: 4px 0;
+  }
+
+  /* ── IMPACT GRID ── */
+  .impacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .impact-card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    background: white;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .impact-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+
+  .impact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .impact-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .impact-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* color variants */
+  .ic-1 .impact-num { color: var(--red); }
+  .ic-2 .impact-num { color: var(--blue-light); }
+  .ic-3 .impact-num { color: var(--green-light); }
+  .ic-4 .impact-num { color: var(--gold); }
+  .ic-5 .impact-num { color: var(--red); }
+  .ic-6 .impact-num { color: var(--blue); }
+  .ic-7 .impact-num { color: var(--green); }
+  .ic-8 .impact-num { color: var(--gold); }
+  .ic-9 .impact-num { color: var(--blue-light); }
+  .ic-10 .impact-num { color: var(--red); }
+
+  /* ── EVIDENCE ── */
+  .evidence-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .ev-card {
+    border-radius: 14px;
+    padding: 26px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ev-card::after {
+    content: attr(data-num);
+    position: absolute;
+    bottom: -10px; right: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    opacity: 0.1;
+    line-height: 1;
+  }
+
+  .ev-card.e1 { background: linear-gradient(135deg, #1d3557, #457b9d); }
+  .ev-card.e2 { background: linear-gradient(135deg, #2d6a4f, #52b788); }
+  .ev-card.e3 { background: linear-gradient(135deg, #7b2d00, #c9a84c); }
+
+  .ev-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .ev-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 12px;
+  }
+
+  .ev-body { font-size: 0.87rem; line-height: 1.65; opacity: 0.93; }
+
+  .ev-examples {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .ev-ex {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-bottom: 4px;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .ev-ex::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    opacity: 0.7;
+  }
+
+  /* ── KEY INSIGHT ── */
+  .insight {
+    background: var(--ink);
+    color: white;
+    border-radius: 16px;
+    padding: 30px 32px;
+    margin: 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .insight::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    color: var(--gold);
+    opacity: 0.1;
+    line-height: 1;
+  }
+
+  .insight-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .insight p {
+    font-size: 1rem;
+    line-height: 1.75;
+    position: relative;
+    z-index: 1;
+    color: white;
+  }
+
+  .insight .source {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    opacity: 0.6;
+  }
+
+  /* ── TABLE ── */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 16px 0;
+  }
+
+  .tbl th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .tbl td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .tbl tr:nth-child(even) td { background: rgba(201,168,76,0.05); }
+  .tbl td:first-child { font-weight: 500; color: var(--ink); }
+
+  /* ── QUIZ ── */
+  #quiz-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-opt {
+    padding: 14px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+    background: var(--parchment);
+    text-align: left;
+  }
+
+  .quiz-opt:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .quiz-opt.correct { border-color: var(--green-light); background: rgba(82,183,136,0.12); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--red); background: rgba(155,34,38,0.08); color: var(--red); }
+
+  .quiz-feedback {
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(82,183,136,0.12); border: 1px solid var(--green-light); color: var(--green); }
+  .quiz-feedback.no { background: rgba(155,34,38,0.08); border: 1px solid var(--red); color: var(--red); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: white;
+  }
+
+  .btn-gold:hover { background: #b8922f; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-muted); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .quiz-progress {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .score-display {
+    text-align: center;
+    padding: 20px;
+    display: none;
+  }
+
+  .score-display.show { display: block; }
+
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 30px;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-ornament { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">﷽</div>
+  <h1>Aqeedah & Tawhid — <span>Revision Guide</span></h1>
+  <p>The Oneness of Allah · Categories, Pillars, Evidence & Sound Belief</p>
+  <div class="header-line"></div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#aqeedah">1. Aqeedah</a>
+    <a href="#sources">2-4. Sources</a>
+    <a href="#principles">5-6. Principles</a>
+    <a href="#causes">7-11. Causes &amp; Protection</a>
+    <a href="#tawhid-def">12-15. Tawhid</a>
+    <a href="#tawhid-islam">16-17. Tawhid is Islam</a>
+    <a href="#categories">18-21. Categories</a>
+    <a href="#evidence">22-24. Evidence</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+
+<main>
+  <!-- SECTION 6: AQEEDAH -->
+  <section class="section reveal" id="aqeedah">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2 class="section-title">Introduction to Sound <em>Aqeedah</em></h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title"><div class="dot dot-gold"></div>Linguistic Meaning</div>
+        <p>From <em>al-aqd</em> — tying, securing, binding with strength. The opposite is <em>hall</em> (undoing). Like a firm knot in the heart — a belief you are <em>bound</em> to, not casually holding. Same root as <em>uqdat an-nikāḥ</em> (the marriage tie).</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title"><div class="dot dot-blue"></div>Islamic Terminology</div>
+        <p>"The ruling that is not subject to any doubts for the one who believes in it." Or: "Issues that are proven and definitive, that one holds in one's heart as true and does not doubt them."</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title"><div class="dot dot-green"></div>Sound (Ṣaḥīḥ)</div>
+        <p>Means free from all faults and errors — not just any belief, but the <em>correct</em> one. Belief must be firm with absolutely no doubt: <em>"The believers are only those who believe and then doubt not"</em> (al-Hujurat 49:15).</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="card">
+        <div class="card-title"><div class="dot dot-gold"></div>Synonyms Used by the Salaf</div>
+        <p>The early generations used several names — each reveals a dimension: <strong>Tawhid</strong> (its core content), <strong>Sunnah</strong> (it follows the Prophet's way ﷺ), <strong>Uṣūl ad-Deen</strong> (foundation of religion), <strong>Al-Fiqh al-Akbar</strong> (the greater understanding), <strong>Sharīʿah</strong> and <strong>Eemān</strong>.</p>
+      </div>
+    </div>
+
+    <div class="insight" style="margin-top:20px;">
+      <div class="insight-label">Full Definition of Sound Aqeedah</div>
+      <p>Firm belief in Allah — His divinity, Lordship, names and attributes — and in His angels, His Books, His Messengers, the Last Day, and His decree both good and bad; as well as everything mentioned in the sound religious texts about the unseen. All held with complete certainty, no doubt or wavering.</p>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin:28px 0 16px; color:var(--ink);">The 6 Areas of Sound Aqeedah <span style="color:var(--gold); font-style:italic;">(Pillars of Iman)</span></h3>
+    <table class="tbl">
+      <thead><tr><th>Area</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr><td>Allah</td><td>His divinity, Lordship, names and attributes</td></tr>
+        <tr><td>Angels</td><td>Belief in their existence and roles</td></tr>
+        <tr><td>Books</td><td>Allah's revealed scriptures</td></tr>
+        <tr><td>Messengers</td><td>All prophets sent by Allah</td></tr>
+        <tr><td>Last Day</td><td>Resurrection, judgement, Hereafter</td></tr>
+        <tr><td>Divine Decree (Qadar)</td><td>Both good and bad — all from Allah</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin:28px 0 16px; color:var(--ink);">5 Reasons Why Sound Aqeedah is <em style="color:var(--gold)">Important</em></h3>
+
+    <div class="impacts">
+      <div class="impact-card ic-1">
+        <div class="impact-num">1</div>
+        <div class="impact-name">Condition for Deeds Being Accepted</div>
+        <div class="impact-desc">Without sound aqeedah, all deeds are null and void — "Whoever denies the faith, his work has become worthless." (al-Ma'idah 5:5). Aqeedah is the soil — without it no deed can grow.</div>
+      </div>
+      <div class="impact-card ic-2">
+        <div class="impact-num">2</div>
+        <div class="impact-name">Core Message of Every Messenger</div>
+        <div class="impact-desc">Every prophet called his people first to "Worship Allah and avoid Taghut" (an-Nahl 16:36). Tawhid was always the starting point — before law, before ritual. <em>Taghut = anything worshipped besides Allah that approves of it.</em></div>
+      </div>
+      <div class="impact-card ic-3">
+        <div class="impact-num">3</div>
+        <div class="impact-name">More Essential Than Air & Water</div>
+        <div class="impact-desc">Without it, no one can answer: Where did I come from? Why was I created? Where will I go after death? The misery and rising suicide rates in wealthy "advanced" societies is the direct result of having no answers to these questions.</div>
+      </div>
+      <div class="impact-card ic-4">
+        <div class="impact-num">4</div>
+        <div class="impact-name">Means of Security & Guidance</div>
+        <div class="impact-desc">"They who believe and do not mix their belief with injustice (shirk) — those will have security and are rightly guided." (al-An'am 6:82). Social and personal chaos flows from corrupt aqeedah.</div>
+      </div>
+      <div class="impact-card ic-5">
+        <div class="impact-num">5</div>
+        <div class="impact-name">Opens Blessings from Heaven & Earth</div>
+        <div class="impact-desc">"If only the people of the cities had believed and feared Allah, We would have opened upon them blessings from heaven and earth." (al-A'raf 7:96). Sound aqeedah has tangible worldly consequences.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin:28px 0 16px; color:var(--ink);">5 Distinguishing Features of Sound Aqeedah</h3>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Feature</th><th>What It Means</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Clear</td><td>Nothing mysterious or complex — no priestly class needed to interpret it. Anyone can understand it.</td></tr>
+        <tr><td>2</td><td>In harmony with Fitrah</td><td>Aligns perfectly with innate human nature — never contradicts it. Other beliefs require suppressing the fitrah.</td></tr>
+        <tr><td>3</td><td>Unchanging</td><td>Does not evolve with time or rulers' whims. No room to add or subtract — unlike other religions altered by rulers and monks.</td></tr>
+        <tr><td>4</td><td>Based on Proof</td><td>Every issue has clear evidence. "With Allah is the far-reaching argument." (al-An'am 6:149)</td></tr>
+        <tr><td>5</td><td>Moderate</td><td>No extremes, no exaggeration, no heedlessness — a balanced, middle path.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title"><div class="dot dot-red"></div>Key Distinction: Aqeedah vs. Tawhid</div>
+      <p>Tawhid is one of the <em>synonyms</em> for aqeedah and its central content — but aqeedah is the broader term covering all six pillars of Iman. Tawhid is also one of the three categories we studied earlier. Understanding aqeedah gives you the full framework within which Tawhid sits.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: SOURCES OF AQEEDAH -->
+  <section class="section reveal" id="sources">
+    <div class="section-header">
+      <div class="section-num">2–4</div>
+      <h2 class="section-title">Sources of Sound <em>Aqeedah</em></h2>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Foundation: Fitrah</div>
+      <p>Before listing the sources, the text establishes that sound aqeedah is a <strong>common-sense belief in accordance with innate human nature (fitrah)</strong> — all humans are created with an inclination to know Allah, believe in His oneness, turn to Him in hardship, and love Him. This is supported by four pieces of evidence:</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>Four Evidences for Fitrah</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><span class="verse">"So direct your face toward the religion, inclining to truth. [Adhere to] the fitrah of Allah upon which He has created all people. No change should there be in the creation of Allah. That is the correct religion."</span><br><small style="color:var(--text-muted)"><em>Haneefiyyah</em> ("inclining to truth") = Islam and its pillars. Fitrah = sound human nature with the ability to accept the true religion.</small></td>
+            <td>Ar-Rum 30:30</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>The Prophet ﷺ said: <strong>"Every newborn is born in a state of fitrah, then his parents make him a Jew or a Christian or a Zoroastrian."</strong><br><small style="color:var(--text-muted)">The child is not made "a Muslim" because he already is one by nature. External conditioning overrides — not creates — the fitrah.</small></td>
+            <td>Bukhari &amp; Muslim (Abu Hurayrah)</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Two versions from Muslim: <strong>"There is no newborn who is born except he is a believer in this Religion"</strong> and <strong>"…until he begins to speak."</strong></td>
+            <td>Muslim (Abu Hurayrah)</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Hadith Qudsi: <strong>"I created My slaves with an inclination towards the truth (hunafa), all of them — but the devils come to them and drive them away from their religion."</strong><br><small style="color:var(--text-muted)"><em>Hunafa</em> (sing. Hanif) = one who inclines away from all other religions toward the sound religion of Islam.</small></td>
+            <td>Muslim (Iyad ibn Himar)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider" style="margin:32px 0 28px;"><div class="divider-line"></div><div class="divider-ornament">١</div><div class="divider-line"></div></div>
+
+    <!-- SOURCE 1: QURAN -->
+    <div class="cat-card rub" style="background:linear-gradient(135deg,#1d3557,#457b9d); border-radius:14px; padding:24px; margin-bottom:24px;">
+      <div class="cat-label">The First Source</div>
+      <div class="cat-name" style="font-size:1.6rem;">The Noble Quran</div>
+      <div class="cat-desc" style="margin-top:8px; opacity:0.9;">The miraculous words of Allah, revealed to Muhammad ﷺ — <em>"The Trustworthy Spirit has brought it down upon your heart… in a clear Arabic language."</em> (Ash-Shu'ara 26:193-195)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-blue"></div>7 Reasons the Quran is a Source of Aqeedah</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Reason</th><th>Verse</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Commands us to follow it and forbids following anything else</td><td>Al-A'raf 7:3</td></tr>
+          <tr><td>2</td><td>Everything in it is sound and true — "Who is more truthful than Allah in statement?"</td><td>Al-Baqarah 2:176; Aal Imran 3:95; An-Nisa 4:87, 4:122</td></tr>
+          <tr><td>3</td><td>Protected from all tampering and distortion — "Indeed, it is We who sent down the Qur'an and indeed, We will be its guardian"</td><td>Al-Hijr 15:9</td></tr>
+          <tr><td>4</td><td>The judge in which there is explanation and clarification of all matters</td><td>Al-An'am 6:114</td></tr>
+          <tr><td>5</td><td>The Criterion (al-Furqan) — distinguishes between truth and falsehood. "Al-Furqan" is the Quran, because by it Allah differentiated (farraqa) truth from falsehood</td><td>Al-Furqan 25:1</td></tr>
+          <tr><td>6</td><td>The reference point in all disputes — "And if you disagree over anything, refer it to Allah and the Messenger"</td><td>An-Nisa 4:59; Ash-Shura 42:10</td></tr>
+          <tr><td>7</td><td>The definitive word — farthest removed from falsehood and amusement — "Indeed, the Qur'an is a decisive statement and it is not amusement"</td><td>At-Tariq 86:13-14</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider" style="margin:32px 0 28px;"><div class="divider-line"></div><div class="divider-ornament">٢</div><div class="divider-line"></div></div>
+
+    <!-- SOURCE 2: SUNNAH -->
+    <div class="cat-card asma" style="background:linear-gradient(135deg,#2d6a4f,#52b788); border-radius:14px; padding:24px; margin-bottom:24px;">
+      <div class="cat-label">The Second Source</div>
+      <div class="cat-name" style="font-size:1.6rem;">The Sound Prophetic Sunnah</div>
+      <div class="cat-desc" style="margin-top:8px; opacity:0.9;">That which is proven to be narrated from the Prophet ﷺ via a <strong>sound chain of narrators (isnad)</strong> — including his words, deeds, and what he approved of.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-green"></div>7 Evidences the Sunnah is a Source of Aqeedah</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="verse">"And whatever the Messenger has given you — take; and what he has forbidden you — refrain from."</span></td><td>Al-Hashr 59:7</td></tr>
+          <tr><td>2</td><td><span class="verse">"And obey Allah and His Messenger, if you should be believers."</span></td><td>Al-Anfal 8:1</td></tr>
+          <tr><td>3</td><td><span class="verse">"And We revealed to you the message that you may make clear to the people what was sent down to them."</span> — The Prophet was sent to clarify the Quran.</td><td>An-Nahl 16:44</td></tr>
+          <tr><td>4</td><td>The Prophet ﷺ rejected anyone who would say "we only have the Book of Allah and what is not in it we reject." (Narrated by the four; classed sahih by Ibn Hibban)</td><td>Hadith (Abu Rafi')</td></tr>
+          <tr><td>5</td><td><strong>"Indeed, I have been given the Book and something like it"</strong> — meaning the Sunnah was given alongside the Quran, of equal authority.</td><td>Ahmad; sahih (al-Miqdam ibn Ma'di)</td></tr>
+          <tr><td>6</td><td><strong>"I urge you to adhere to my Sunnah and the way of the rightly-guided caliphs who come after me. Hold fast to it and cling tight to it."</strong></td><td>Ahmad &amp; Tirmidhi — sahih (al-Irbad ibn Sariyah)</td></tr>
+          <tr><td>7</td><td>Scholarly consensus (ijma'): Ash-Shafi'i said: "I do not know of anyone among the Sahabah or Tabi'een who was told something about the Messenger of Allah ﷺ but he would accept his report, comply with it and affirm that what he heard was Sunnah."</td><td>Ijma' of the Salaf</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>Key Distinction: What Makes a Sunnah "Sound" (Sahih)?</div>
+      <p>A narration must be proven via a <strong>sound chain of narrators (isnad)</strong>. It includes three categories of what was narrated from the Prophet ﷺ:</p>
+      <div class="pillars" style="margin-top:14px;">
+        <div class="pillar"><div class="pillar-icon">🗣️</div><div class="pillar-name">Words</div><div class="pillar-desc">His statements and teachings</div></div>
+        <div class="pillar"><div class="pillar-icon">🤲</div><div class="pillar-name">Deeds</div><div class="pillar-desc">His actions and practices</div></div>
+        <div class="pillar"><div class="pillar-icon">✅</div><div class="pillar-name">Approvals</div><div class="pillar-desc">What he silently permitted by not objecting to</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: SOURCE 3 + PRINCIPLES -->
+  <section class="section reveal" id="source3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2 class="section-title">Source 3 &amp; Principles of <em>Ahl as-Sunnah</em></h2>
+    </div>
+
+    <!-- SOURCE 3 -->
+    <div class="cat-card" style="background:linear-gradient(135deg,#3d405b,#6b6f8f); border-radius:14px; padding:24px; margin-bottom:24px; color:white;">
+      <div class="cat-label" style="opacity:0.8;">The Third Source</div>
+      <div class="cat-name" style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; margin-bottom:6px;">The Consensus (Ijmāʿ) of the Early Generations</div>
+      <div style="font-size:0.88rem; opacity:0.9; line-height:1.6;">The salaf (linguistically: the early group, one's early forefathers) have three names — each grounded in a hadith:</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="margin-bottom:0; border-top:3px solid var(--gold);">
+        <div class="card-title"><div class="dot dot-gold"></div>Ahl as-Sunnah wa'l-Jamāʿah</div>
+        <p>Called so because of their <strong>adherence to the Sunnah</strong> of the Prophet ﷺ. Al-Jama'ah refers to their being <strong>united (ijtama'u)</strong> in following the Sunnah and the issues on which there is scholarly consensus (ijma').</p>
+      </div>
+      <div class="card" style="margin-bottom:0; border-top:3px solid var(--red);">
+        <div class="card-title"><div class="dot dot-red"></div>The Saved Sect</div>
+        <p>Saved from the Fire by adherence to the Sunnah. The Prophet ﷺ said: <em>"This ummah will divide into 73 sects — all in the Fire except one, which is the main body of the Muslims (jama'ah)."</em> <small style="color:var(--text-muted)">(Ahmad &amp; Tirmidhi — hasan)</small></p>
+      </div>
+      <div class="card" style="margin-bottom:0; border-top:3px solid var(--green);">
+        <div class="card-title"><div class="dot dot-green"></div>The Prevailing Group</div>
+        <p>They will prevail until the Hour. The Prophet ﷺ said: <em>"A group of my ummah will continue to prevail and they will not be harmed by those who let them down until the Hour begins."</em> <small style="color:var(--text-muted)">(Ahmad &amp; Tirmidhi — sahih)</small></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title"><div class="dot dot-blue"></div>3 Evidences That Ijmāʿ is Binding in Aqeedah</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="verse">"Whoever opposes the Messenger after guidance has become clear to him and follows other than the way of the believers — We will give him what he has taken and drive him into Hell."</span></td><td>An-Nisa 4:115</td></tr>
+          <tr><td>2</td><td>"Adhere to my Sunnah and the way of the right-thinking, rightly-guided caliphs who come after me. Hold fast to it and cling tight to it." This commands following the consensus of the rightly-guided leaders.</td><td>Al-Irbad hadith (Ahmad &amp; Tirmidhi)</td></tr>
+          <tr><td>3</td><td><strong>"Indeed Allah will not cause my ummah to agree on misguidance. The hand of Allah is with the main body of the Muslims (jama'ah)."</strong></td><td>Tirmidhi — sahih (Ibn Umar)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- REASON BENEFIT -->
+    <div class="insight" style="margin-top:24px;">
+      <div class="insight-label">Benefit: The Role of Reason (ʿAql)</div>
+      <p>Reason can comprehend <em>some</em> facts established in aqeedah — that Allah exists, is one, ever-living, all-knowing, all-wise. <strong>But reason cannot reach the details</strong> — those are learned only from the Quran and Sunnah, because the details are far removed from the tangible realm in which reason operates.</p>
+      <p style="margin-top:10px; opacity:0.85; font-size:0.9rem;">If reason appears to contradict a sound text — the text takes precedence. <strong>Reason 1:</strong> The text doesn't change; reason is subject to change. <strong>Reason 2:</strong> The text is infallible and not subject to error; reason is not.</p>
+    </div>
+
+    <div class="quote-block" style="margin-top:16px;">
+      "What is learned through sound reasoning cannot be imagined to contradict the religious texts at all. What contradicts the clear texts is no more than specious arguments, which are known on the basis of reasoning to be false."
+      <div class="quote-source">— Ibn Taymiyyah رحمه الله</div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title"><div class="dot dot-gold"></div>The Foundational Principle of Ahl as-Sunnah on Text vs. Reason</div>
+      <p>It is <strong>impossible</strong> for a sound religious text and sound reasoning to genuinely contradict — because the One who created human reason is the same One who sent down the revelation. If an apparent contradiction exists, it is because either: <strong>(a)</strong> the religious text is not actually sound, or <strong>(b)</strong> the reasoning is flawed, contaminated with whims and desires, and following the path of falsehood.</p>
+    </div>
+
+    <!-- THE THREE SOURCES SUMMARY -->
+    <div class="card" style="margin-top:8px;">
+      <div class="card-title"><div class="dot dot-gold"></div>The Three Sources — Summary</div>
+      <div class="pillars">
+        <div class="pillar" style="background:linear-gradient(135deg,#1d3557,#457b9d); color:white; border:none;">
+          <div class="pillar-icon">📖</div>
+          <div class="pillar-name" style="color:white;">1. The Book of Allah</div>
+          <div class="pillar-desc" style="color:rgba(255,255,255,0.85);">The Noble Quran — miraculous, protected, the criterion of truth and falsehood</div>
+        </div>
+        <div class="pillar" style="background:linear-gradient(135deg,#2d6a4f,#52b788); color:white; border:none;">
+          <div class="pillar-icon">🌙</div>
+          <div class="pillar-name" style="color:white;">2. The Sunnah</div>
+          <div class="pillar-desc" style="color:rgba(255,255,255,0.85);">Sound narrations from the Prophet ﷺ — words, deeds, approvals</div>
+        </div>
+        <div class="pillar" style="background:linear-gradient(135deg,#3d405b,#6b6f8f); color:white; border:none;">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-name" style="color:white;">3. Ijmāʿ of the Salaf</div>
+          <div class="pillar-desc" style="color:rgba(255,255,255,0.85);">Consensus of the righteous early generations — binding proof in aqeedah</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:36px 0 28px;"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+
+    <!-- PRINCIPLES OF AHL AS-SUNNAH -->
+    <div class="section-header" style="margin-top:0;">
+      <div class="section-num" style="background:var(--red);">P</div>
+      <h2 class="section-title">Basic Principles for Verifying <em>Issues of Aqeedah</em></h2>
+    </div>
+
+    <p style="margin-bottom:20px; font-size:0.93rem; color:var(--text-muted);">Ahl as-Sunnah have three principles that distinguish them from the people of innovation and misguidance:</p>
+
+    <!-- PRINCIPLE 1 -->
+    <div class="card" style="border-left:4px solid var(--red);">
+      <div class="card-title" style="font-size:1.05rem;"><div class="dot dot-red"></div>Principle 1 — Submit to ALL texts of Quran &amp; Sunnah</div>
+      <p style="margin-bottom:12px;">Believing in, submitting to and venerating <em>all</em> texts — not cherry-picking some and rejecting others (which is the way of the people of innovation, who follow their whims and desires).</p>
+      <p style="font-weight:600; font-size:0.85rem; color:var(--ink); margin-bottom:8px;">This principle implies three things:</p>
+      <table class="tbl">
+        <tbody>
+          <tr><td style="width:33%"><strong>Affirm</strong></td><td>What Allah and His Messenger affirmed in the Quran and sahih Sunnah</td></tr>
+          <tr><td><strong>Negate</strong></td><td>What Allah and His Messenger negated in the Quran and sahih Sunnah</td></tr>
+          <tr><td><strong>Keep quiet</strong></td><td>About what they kept quiet about — "do not pursue that of which you have no knowledge" (Al-Isra 17:36)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px; font-size:0.85rem; color:var(--text-muted);">Evidence: Al-Ahzab 33:36 &nbsp;·&nbsp; An-Nur 24:51 &nbsp;·&nbsp; Al-Hujurat 49:1 &nbsp;·&nbsp; An-Nisa 4:65</p>
+    </div>
+
+    <!-- PRINCIPLE 2 -->
+    <div class="card" style="border-left:4px solid var(--green);">
+      <div class="card-title" style="font-size:1.05rem;"><div class="dot dot-green"></div>Principle 2 — Understand texts holistically (together)</div>
+      <p style="margin-bottom:12px;">Gather <em>all</em> texts on a given issue and understand them together — not isolating one to contradict others. The people of innovation follow ambiguous texts to the exclusion of the clear ones.</p>
+      <div class="quote-block">
+        "Take it easy, O people — for in this way the nations before you were doomed, because of their differing from their prophets and quoting parts of the Books to contradict other parts. The Quran was not revealed so that parts could contradict other parts; rather parts confirm other parts."
+        <div class="quote-source">— The Prophet ﷺ (Ahmad — sahih, al-Arna'ut)</div>
+      </div>
+    </div>
+
+    <!-- PRINCIPLE 3 -->
+    <div class="card" style="border-left:4px solid var(--blue-light);">
+      <div class="card-title" style="font-size:1.05rem;"><div class="dot dot-blue"></div>Principle 3 — Hold fast ONLY to Quran &amp; Sunnah as sources</div>
+      <p style="margin-bottom:12px;">Do not take anything other than the revelation as a source of aqeedah — in contrast to those who treat the statements and dreams of their shaykhs as Islamic evidence (e.g. certain Sufi practices).</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Allah guides to peace through His Book — bringing out of darkness into light</td><td>Al-Ma'idah 5:16</td></tr>
+          <tr><td>"This day I have perfected for you your religion" — religion is complete; no new source needed</td><td>Al-Ma'idah 5:3</td></tr>
+          <tr><td>"We have sent down the Book as clarification for all things"</td><td>An-Nahl 16:89</td></tr>
+          <tr><td>The two weighty things hadith: "I am leaving among you the Book of Allah — follow it and hold fast to it"</td><td>Muslim (Zayd ibn Arqam)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRINCIPLE 4 -->
+    <div class="card" style="border-left:4px solid #7b2d8b;">
+      <div class="card-title" style="font-size:1.05rem;"><div class="dot" style="background:#7b2d8b;"></div>Principle 4 — Understand texts as the Sahabah understood them</div>
+      <p style="margin-bottom:12px;">The Quran and sahih Sunnah are to be understood in accordance with the understanding of the Sahabah رضي الله عنهم — not reinterpreted according to personal opinion or modern preference. Those who impugn the Sahabah (like the Kharijites and Rafidis) naturally disregard their understanding of the texts.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>"Whoever follows other than the way of the believers → Hell"</td><td>An-Nisa 4:115</td></tr>
+          <tr><td>"If they believe as you believe, they have been rightly guided" — their iman is the standard</td><td>Al-Baqarah 2:137</td></tr>
+          <tr><td>"Believe as the people have believed" — those who reject this are the foolish ones</td><td>Al-Baqarah 2:13</td></tr>
+          <tr><td>"Adhere to my Sunnah and the way of the rightly-guided caliphs"</td><td>Al-Irbad hadith</td></tr>
+        </tbody>
+      </table>
+
+      <div class="insight" style="margin-top:16px;">
+        <div class="insight-label">Benefit: The Bidʿah of Reinterpreting the Texts</div>
+        <p>A dangerous modern idea — called "reinterpreting the texts" (progressivism / modernism / liberalism) — claims we no longer need the Sahabah's understanding because it was "for their time." This is contrary to the principles of Ahl as-Sunnah for four reasons:</p>
+      </div>
+      <table class="tbl" style="margin-top:12px;">
+        <thead><tr><th>#</th><th>Why it is wrong</th></tr></thead>
+        <tbody>
+          <tr><td>a.</td><td>It is a reprehensible innovation unknown to the first three generations — whom the Prophet ﷺ testified are the best: <em>"The best of you are my generation, then those who come after them, then those who come after them."</em> (Bukhari &amp; Muslim)</td></tr>
+          <tr><td>b.</td><td>It contradicts the Quran and Sunnah, which make it obligatory to follow the Sahabah's understanding and warn against departing from it</td></tr>
+          <tr><td>c.</td><td>It is distortion of meaning — each reader creates his own understanding with no framework, so one text produces countless contradictory meanings. This is exactly what the Children of Israel fell into: <span class="verse">"They distort words from their proper usages."</span> (Al-Ma'idah 5:13)</td></tr>
+          <tr><td>d.</td><td>It opens the door to evil — the texts become playthings of whims and desires. The truth and guidance Allah intended through the texts will be lost, contrary to His purpose: <span class="verse">"By which Allah guides those who pursue His pleasure… out from darknesses into the light."</span> (Al-Ma'idah 5:16)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRINCIPLE 5 -->
+    <div class="card" style="border-left:4px solid var(--red);">
+      <div class="card-title" style="font-size:1.05rem;"><div class="dot dot-red"></div>Principle 5 — Refer to the Arabic language to understand texts</div>
+      <p>When no other text explains the meaning, refer to the language of the Arabs to understand the intended meaning of the Quran and sahih Sunnah — because the Quran was revealed in a clear Arabic language.</p>
+      <div class="quote-block" style="margin-top:12px;">
+        <span class="verse">"Indeed, We have sent it down as an Arabic Qur'an that you might understand."</span> <em style="font-size:0.82rem; color:var(--text-muted);">Yusuf 12:2</em><br><br>
+        <span class="verse">"And thus We have sent it down as an Arabic Qur'an and have diversified therein the warnings that perhaps they will avoid sin or it would cause them remembrance."</span> <em style="font-size:0.82rem; color:var(--text-muted);">Ta-Ha 20:113</em>
+      </div>
+      <p style="margin-top:12px; font-size:0.88rem; color:var(--text-muted);">This principle applies when: (1) one text cannot be explained by another text, and (2) the Sahabah's understanding is unavailable — then the Arabic language itself is the reference point for correct interpretation.</p>
+    </div>
+
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: PRINCIPLES OF AHL AS-SUNNAH -->
+  <section class="section reveal" id="principles">
+    <div class="section-header">
+      <div class="section-num">5–6</div>
+      <h2 class="section-title">Basic Principles of <em>Ahl as-Sunnah</em> for Verifying Aqeedah</h2>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Overview</div>
+      <p>Ahl as-Sunnah have three core principles that distinguish them from the people of innovation and misguidance. Each is contrasted below with how deviants approach the texts.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-red"></div>Principle 1 — Submit Fully to ALL Texts</div>
+      <p style="margin-bottom:14px;">Believing in, submitting to, and venerating <strong>all</strong> texts of the Quran and Sunnah. People of innovation accept some and reject others based on ignorance and whims.</p>
+      <table class="tbl">
+        <thead><tr><th>Verse</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>"It is not for a believing man or woman, when Allah and His Messenger have decided a matter, that they should have any choice about their affair."</td><td>Al-Ahzab 33:36</td></tr>
+          <tr><td>"The only statement of the true believers when called to Allah and His Messenger to judge is that they say, 'We hear and we obey.'"</td><td>An-Nur 24:51</td></tr>
+          <tr><td>"O you who believe, do not put yourselves before Allah and His Messenger but fear Allah."</td><td>Al-Hujurat 49:1</td></tr>
+          <tr><td>"By your Lord, they will not truly believe until they make you judge… and submit in full, willing submission."</td><td>An-Nisa 4:65</td></tr>
+        </tbody>
+      </table>
+      <div class="quote-block" style="margin-top:14px;">
+        <strong>This principle implies three things:</strong><br>
+        (1) <strong>Affirm</strong> what Allah and His Messenger affirmed in Quran and sahih Sunnah<br>
+        (2) <strong>Negate</strong> what they negated in Quran and sahih Sunnah<br>
+        (3) <strong>Keep silent</strong> about what they kept silent about — <em>"Do not pursue that of which you have no knowledge."</em> (Al-Isra 17:36)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-green"></div>Principle 2 — Gather ALL Texts on an Issue Together</div>
+      <p style="margin-bottom:14px;">Understand all relevant texts together according to sound methodology. People of innovation isolate one or two texts and use them to appear to contradict the rest — they "follow the ambiguous texts."</p>
+      <div class="quote-block">
+        "The nations before you were doomed because of their differing from their prophets and their quoting parts of the Books to contradict other parts. The Quran was not revealed so that parts could contradict other parts — rather parts confirm each other. Whatever you understand of it, comply with it. Whatever you do not understand, refer it to someone who does."
+        <div class="quote-source">— The Prophet ﷺ (Ahmad — sahih, from Ibn Amr)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-blue"></div>Principle 3 — Hold Fast to Quran and Sunnah Exclusively</div>
+      <p style="margin-bottom:14px;">Don't rely on any other source — dreams, shaykhs' statements, personal reasoning — as some deviants do (e.g. certain Sufis who treat their shaykhs' statements as Islamic sources).</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>"By which Allah guides those who pursue His pleasure to the ways of peace and brings them from darknesses into the light."</td><td>Al-Ma'idah 5:16</td></tr>
+          <tr><td>"This day I have perfected for you your religion… and approved for you Islam as religion."</td><td>Al-Ma'idah 5:3</td></tr>
+          <tr><td>"We have sent down to you the Book as clarification for all things and as guidance and mercy."</td><td>An-Nahl 16:89</td></tr>
+          <tr><td>Thaqalayn hadith: "I am leaving among you two weighty things: the Book of Allah, in which is guidance and light — follow it and hold fast to it."</td><td>Muslim (Zayd ibn Arqam)</td></tr>
+        </tbody>
+      </table>
+      <div class="insight" style="margin-top:14px;">
+        <div class="insight-label">Ahl as-Sunnah's Key Principle: No True Contradiction Between Text and Reason</div>
+        <p>It is <strong>impossible</strong> for a sound text and sound reason to truly contradict — the same Allah who created reason also sent down revelation. Any apparent contradiction means: either the text is not sound, or the reasoning is flawed and contaminated with desires.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>Ahl as-Sunnah vs People of Innovation — Summary</div>
+      <table class="tbl">
+        <thead><tr><th>Principle</th><th>Ahl as-Sunnah</th><th>People of Innovation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Texts</strong></td><td>Submit to ALL texts fully</td><td>Accept some, reject others by whims</td></tr>
+          <tr><td><strong>2. Methodology</strong></td><td>Gather all texts on an issue together</td><td>Isolate ambiguous texts against clear ones</td></tr>
+          <tr><td><strong>3. Source</strong></td><td>Quran and Sunnah exclusively</td><td>Add dreams, shaykhs' statements, personal reason</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: CAUSES OF DEVIATION -->
+  <section class="section reveal" id="causes">
+    <div class="section-header">
+      <div class="section-num">7–11</div>
+      <h2 class="section-title">Causes of Drifting Away from <em>Sound Aqeedah</em></h2>
+    </div>
+
+    <p style="margin-bottom:24px; font-size:0.93rem; color:var(--text-muted);">There are seven causes that lead people away from sound aqeedah. Understanding them is part of protecting oneself against deviation.</p>
+
+    <!-- CAUSE 1 -->
+    <div class="card" style="border-left:4px solid var(--red);">
+      <div class="card-title"><div class="dot dot-red"></div>Cause 1 — Ignorance of Sound Aqeedah</div>
+      <p style="margin-bottom:12px;">Turning away from learning and teaching aqeedah, or lack of interest and care for it. The result: a generation grows up not knowing aqeedah <em>or</em> what contradicts it — so they believe falsehood is truth and truth is falsehood.</p>
+      <div class="quote-block">
+        "The knots of Islam will be undone one after another when a new generation grows up in Islam who do not know what Jahiliyyah is."
+        <div class="quote-source">— Umar ibn al-Khattab رضي الله عنه</div>
+      </div>
+    </div>
+
+    <!-- CAUSE 2 -->
+    <div class="card" style="border-left:4px solid #8b4513;">
+      <div class="card-title"><div class="dot" style="background:#8b4513;"></div>Cause 2 — Following Leaders of Misguidance</div>
+      <p style="margin-bottom:12px;">There have always been promoters of evil who bar people from the straight path — in the past and present.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"And We made them leaders inviting to the Fire."</span></td><td>Al-Qasas 28:41</td></tr>
+          <tr><td>Hudhayfah hadith: <strong>"There will be callers at the gates of Hell — they will be people from among us who speak as we speak."</strong></td><td>Muslim</td></tr>
+          <tr><td>Thawban hadith: <strong>"The only thing I fear for my ummah is leaders who will lead them astray."</strong></td><td>Ahmad &amp; Tirmidhi — sahih</td></tr>
+          <tr><td>Abdullah ibn Amr hadith: <strong>"Allah will not take away knowledge by snatching it — He will take it by taking the scholars, until ignorant leaders give fatwas without knowledge. They go astray and lead others astray."</strong></td><td>Bukhari &amp; Muslim</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:16px;">
+        <div class="card-title" style="font-size:0.9rem;"><div class="dot dot-gold"></div>Historical Examples of Promoters of Evil</div>
+        <div class="grid-3" style="margin-top:10px;">
+          <div class="ev-card e1" data-num="1" style="border-radius:12px;">
+            <div class="ev-title">As-Samiri</div>
+            <div class="ev-body">While Musa ﷺ was on Jabal Tur, as-Samiri made a golden calf for the Children of Israel and claimed it was their god. A sound like lowing came from it when the wind blew through it. He led Musa's people away from worshipping Allah. Allah says: <em>"The Samiri has led them astray."</em> (Ta-Ha 20:85)</div>
+          </div>
+          <div class="ev-card e2" data-num="2" style="border-radius:12px;">
+            <div class="ev-title">Amr ibn Aamir al-Khuza'i</div>
+            <div class="ev-body">The first to introduce the custom of the <em>sa'ibah</em> — freeing she-camels for idols, not to be ridden or barred from grazing. He was the first to change the religion of Ismail ﷺ and set up idols. The Prophet ﷺ saw him dragging his intestines in Hell. (Bukhari &amp; Muslim — from Aisha ؓ)</div>
+          </div>
+          <div class="ev-card e3" data-num="3" style="border-radius:12px;">
+            <div class="ev-title">Modern: Extreme Rafidis</div>
+            <div class="ev-body">They violate the principles of Ahl as-Sunnah by: (1) rejecting sahih hadiths on whims — including hadiths on the Dajjal, descent of Isa ﷺ, and the Mahdi; (2) impugning the Sahabah, especially Muawiyah ؓ; (3) elevating reason above religious texts.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight" style="margin-top:16px;">
+        <div class="insight-label">Benefit: The True Mahdi</div>
+        <p>The Mahdi is <strong>Muhammad ibn Abdillah al-Alawi al-Fatimi al-Hasani</strong>. Allah will reform him in a night — forgiving his sins, granting him understanding and guidance. He will be supported by people from the East, will be sworn allegiance to at the Sacred House, and will become the caliph of the Muslims. <strong>This is NOT</strong> the Mahdi the Rafidis claim is hiding in a tunnel awaiting emergence — that claim has no evidence in the Quran or Sunnah and is "nonsense and extreme confusion caused by the Shaytan."</p>
+      </div>
+    </div>
+
+    <!-- CAUSE 3 -->
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <div class="card-title"><div class="dot dot-gold"></div>Cause 3 — Following Whims and Desires</div>
+      <p style="margin-bottom:12px;">Following what people like and desire — specifically that which is harmful and takes people away from the truth.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"Have you seen he who has taken as his god his own desire, and Allah has sent him astray due to knowledge and has set a seal upon his hearing and his heart and put over his vision a veil? So who will guide him after Allah?"</span></td><td>Al-Jathiyah 45:23</td></tr>
+          <tr><td><span class="verse">"They only follow their own desires. And who is more astray than one who follows his desire without guidance from Allah? Indeed, Allah does not guide the wrongdoing people."</span></td><td>Al-Qasas 28:50</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CAUSE 4 -->
+    <div class="card" style="border-left:4px solid var(--green);">
+      <div class="card-title"><div class="dot dot-green"></div>Cause 4 — Exaggeration About the Righteous</div>
+      <p style="margin-bottom:12px;">Praising them beyond their status by: devotion to their tombs, offerings, sacrifices, vows, calling on their occupants, seeking their help and support. This is what the people of Nuh did with their righteous men — Wadd, Suwa', Yaghuth, Ya'uq and Nasr (Nuh 71:23). It happens with grave-worshippers today.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"O People of the Scripture, do not commit excess in your religion or say about Allah except the truth."</span></td><td>An-Nisa 4:171</td></tr>
+          <tr><td>The Prophet ﷺ said: <strong>"O people, beware of going to extremes in religion, for those who came before you were destroyed by going to extremes in religion."</strong></td><td>Ahmad &amp; Nasai — sahih (al-Albani)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CAUSE 5 -->
+    <div class="card" style="border-left:4px solid var(--blue-light);">
+      <div class="card-title"><div class="dot dot-blue"></div>Cause 5 — Blind Following</div>
+      <p style="margin-bottom:12px;">Following parents, scholars, leaders and prominent figures and blindly obeying them <em>without any evidence or proof</em> — including following them in making halal haram and haram halal.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"Rather, they say, 'Indeed, we found our fathers upon a religion, and we are in their footsteps rightly guided.'"</span></td><td>Az-Zukhruf 43:22</td></tr>
+          <tr><td><span class="verse">"And they will say, 'Our Lord, indeed we obeyed our masters and our dignitaries, and they led us astray from the right way.'"</span></td><td>Al-Ahzab 33:67</td></tr>
+          <tr><td><span class="verse">"They have taken their scholars and monks as lords besides Allah, and also the Messiah, the son of Mary."</span> — meaning they followed them in permitting the forbidden and forbidding the permitted.</td><td>At-Tawbah 9:31</td></tr>
+        </tbody>
+      </table>
+      <div class="quote-block" style="margin-top:12px;">
+        <strong>Modern examples:</strong> The Sufis and Rafidis — absolute blind obedience to their shaykhs, "like a dead body in the hands of the one who is washing it, turned whichever way he wishes."
+      </div>
+    </div>
+
+    <!-- CAUSE 6 -->
+    <div class="card" style="border-left:4px solid #c44569;">
+      <div class="card-title"><div class="dot" style="background:#c44569;"></div>Cause 6 — Following Paths of Misguidance</div>
+      <p>Following ways other than the straight path of Allah — which separates a person from His way.</p>
+      <div class="quote-block" style="margin-top:12px;">
+        <span class="verse">"And, moreover, this is My path, which is straight, so follow it; and do not follow other ways, for you will be separated from His way."</span>
+        <div class="quote-source">Al-An'am 6:153</div>
+      </div>
+    </div>
+
+    <!-- CAUSE 7 -->
+    <div class="card" style="border-left:4px solid var(--text-muted);">
+      <div class="card-title"><div class="dot" style="background:var(--text-muted);"></div>Cause 7 — Failing to Reflect on Quranic Verses &amp; Allah's Signs</div>
+      <p style="margin-bottom:12px;">Not paying attention to or pondering the verses of the Quran and the signs Allah has placed in the universe.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"Those are the ones over whose hearts and hearing and vision Allah has sealed, and it is those who are the heedless."</span></td><td>An-Nahl 16:108</td></tr>
+          <tr><td><span class="verse">"And We have certainly created for Hell many of the jinn and mankind. They have hearts with which they do not understand, eyes with which they do not see, ears with which they do not hear. Those are like livestock; rather, they are more astray."</span></td><td>Al-A'raf 7:179</td></tr>
+          <tr><td><span class="verse">"And how many a sign within the heavens and earth do they pass over while they, therefrom, are turning away."</span></td><td>Yusuf 12:105</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CAUSE 8 -->
+    <div class="card" style="border-left:4px solid #e07b39;">
+      <div class="card-title"><div class="dot" style="background:#e07b39;"></div>Cause 8 — Arrogance</div>
+      <p style="margin-bottom:12px;">Arrogance prompts a person to reject the truth and refuse to accept it from the one who brought it, because he looks down on him. The Prophet ﷺ defined it: <strong>"Arrogance is rejecting the truth and scorning people."</strong> (Muslim)</p>
+      <table class="tbl">
+        <thead><tr><th>Definition</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rejecting the truth</strong></td><td>Being too arrogant to accept it</td></tr>
+          <tr><td><strong>Scorning people</strong></td><td>Looking down on them</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px; font-size:0.93rem;">Arrogance is devastating — it is what caused Iblees himself, the head and source of all evil, to turn away from the clear truth:</p>
+      <div class="quote-block" style="margin-top:8px;">
+        <span class="verse">"And when We said to the angels, 'Prostrate before Adam'; so they prostrated, except for Iblees. He refused and was arrogant and became of the disbelievers."</span>
+        <div class="quote-source">Al-Baqarah 2:34</div>
+      </div>
+      <p style="margin-top:12px; font-size:0.9rem; color:var(--text-muted);">It was also the main factor that led disbelieving nations to reject the messengers: Pharaoh and his people behaved arrogantly with Musa ﷺ (Yunus 10:75), and 'Aad said "Who is greater than us in strength?" (Fussilat 41:15).</p>
+    </div>
+
+    <!-- CAUSE 9 -->
+    <div class="card" style="border-left:4px solid #555;">
+      <div class="card-title"><div class="dot" style="background:#555;"></div>Cause 9 — Following the Shaytan</div>
+      <p style="margin-bottom:12px;">The Shaytan's mission is to mislead — he sits on every path to Allah and uses specious arguments to drive people away from their religion.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"My Lord, because You have put me in error, I will surely make disobedience attractive to them on earth, and I will mislead them all."</span></td><td>Al-Hijr 15:39</td></tr>
+          <tr><td><span class="verse">"Indeed, Satan is an enemy to you; so take him as an enemy. He only invites his party to be among the companions of the Blaze."</span></td><td>Fatir 35:6</td></tr>
+          <tr><td><span class="verse">"I will surely sit in wait for them on Your straight path. Then I will come to them from before them and from behind them and on their right and on their left, and You will not find most of them grateful."</span></td><td>Al-A'raf 7:16-17</td></tr>
+          <tr><td>On the Day of Judgement: <span class="verse">"Allah had promised you the promise of truth. And I promised you, but I betrayed you. But I had no authority over you except that I invited you, and you responded to me."</span></td><td>Ibrahim 14:22</td></tr>
+          <tr><td>Hadith Qudsi: "I created My slaves hunafa — but the devils come to them and drive them away from their religion."</td><td>Muslim (Iyad ibn Himar)</td></tr>
+          <tr><td>The Prophet ﷺ drew a straight line and lines to its right and left: <strong>"These are other paths; there is no path among them but there is a devil on it, calling people to it."</strong> Then he recited Al-An'am 6:153.</td><td>Ahmad — sahih (al-Arna'ut)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- UPDATED SUMMARY TABLE -->
+    <div class="card" style="margin-top:8px;">
+      <div class="card-title"><div class="dot dot-gold"></div>The 9 Causes — Quick Reference</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Cause</th><th>Key evidence</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Ignorance of sound aqeedah</td><td>Umar ؓ: "The knots of Islam will be undone…"</td></tr>
+          <tr><td>2</td><td>Following leaders of misguidance</td><td>Al-Qasas 28:41; Thawban &amp; Hudhayfah hadiths</td></tr>
+          <tr><td>3</td><td>Following whims and desires</td><td>Al-Jathiyah 45:23; Al-Qasas 28:50</td></tr>
+          <tr><td>4</td><td>Exaggerating about the righteous</td><td>An-Nisa 4:171; "beware of extremes" hadith</td></tr>
+          <tr><td>5</td><td>Blind following</td><td>Az-Zukhruf 43:22; At-Tawbah 9:31</td></tr>
+          <tr><td>6</td><td>Following paths of misguidance</td><td>Al-An'am 6:153</td></tr>
+          <tr><td>7</td><td>Heedlessness — failing to reflect</td><td>Al-A'raf 7:179; Yusuf 12:105</td></tr>
+          <tr><td>8</td><td>Arrogance</td><td>Al-Baqarah 2:34; "arrogance is rejecting truth" hadith</td></tr>
+          <tr><td>9</td><td>Following the Shaytan</td><td>Al-A'raf 7:16-17; Ibrahim 14:22; straight path hadith</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider" style="margin:36px 0 28px;"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+
+    <!-- MEANS OF PROTECTION -->
+    <div class="section-header" style="margin-top:0;">
+      <div class="section-num" style="background:var(--green);">⚔</div>
+      <h2 class="section-title">Means of <em>Protecting Oneself</em> Against Deviation</h2>
+    </div>
+
+    <p style="margin-bottom:20px; font-size:0.93rem; color:var(--text-muted);">Six means of protecting oneself — each directly countering one or more of the causes of deviation:</p>
+
+    <!-- PROTECTION 1 -->
+    <div class="card" style="border-left:4px solid var(--green);">
+      <div class="card-title"><div class="dot dot-green"></div>Protection 1 — Follow the Straight Path: the way of the Prophet ﷺ &amp; his Companions</div>
+      <p style="margin-bottom:12px;">Following the way of the Prophet ﷺ and his Companions, and avoiding innovation and misguidance.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"And, moreover, this is My path, which is straight, so follow it; and do not follow other ways, for you will be separated from His way."</span></td><td>Al-An'am 6:153</td></tr>
+          <tr><td><span class="verse">"Follow, O mankind, what has been revealed to you from your Lord and do not follow other than Him any allies."</span></td><td>Al-A'raf 7:3</td></tr>
+          <tr><td><strong>"Beware of newly-introduced matters, for they are misguidance. Whoever among you lives to see that should adhere to my Sunnah and the way of the rightly-guided caliphs."</strong></td><td>Al-Irbad hadith</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROTECTION 2 -->
+    <div class="card" style="border-left:4px solid var(--red);">
+      <div class="card-title"><div class="dot dot-red"></div>Protection 2 — Be Cautious of Leaders of Misguidance &amp; Keep Far Away from Them</div>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Aisha ؓ: The Prophet ﷺ recited Aal Imran 3:7 then said: <strong>"So if you see those who seek out the ambiguous — they are the ones Allah warned against. Beware of them."</strong></td><td>Agreed upon</td></tr>
+          <tr><td><strong>"At the end of time there will be charlatans and liars who tell you things you and your forefathers never heard. Beware of them and keep your distance, lest they mislead and confuse you."</strong></td><td>Muslim (Abu Hurayrah)</td></tr>
+          <tr><td>Regarding the Dajjal: <strong>"Whoever hears about the Dajjal, let him keep away from him — for by Allah a man may come to him thinking he is a believer, then end up following him because of his specious arguments."</strong></td><td>Abu Dawud — sahih (al-Albani)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROTECTION 3 -->
+    <div class="card" style="border-left:4px solid var(--blue-light);">
+      <div class="card-title"><div class="dot dot-blue"></div>Protection 3 — Seek Knowledge from Trustworthy Scholars Who Follow Prophetic Methodology</div>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"So know, O Muhammad, that there is no deity except Allah."</span> — Knowledge comes first.</td><td>Muhammad 47:19</td></tr>
+          <tr><td><span class="verse">"So ask the people of the message if you do not know."</span></td><td>An-Nahl 16:43-44</td></tr>
+          <tr><td><strong>"When Allah wills good for a person, He grants him understanding of religion."</strong></td><td>Agreed upon (Muawiyah ؓ)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROTECTION 4 -->
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <div class="card-title"><div class="dot dot-gold"></div>Protection 4 — Refrain from Going to Extremes in Religion</div>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"O People of the Scripture, do not commit excess in your religion or say about Allah except the truth."</span></td><td>An-Nisa 4:171</td></tr>
+          <tr><td><span class="verse">"Do not exceed limits in your religion beyond the truth."</span></td><td>Al-Ma'idah 5:77</td></tr>
+          <tr><td><strong>"O people, beware of going to extremes in religion, for those who came before you were destroyed by going to extremes."</strong></td><td>Ahmad &amp; Nasai — sahih</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROTECTION 5 -->
+    <div class="card" style="border-left:4px solid #555;">
+      <div class="card-title"><div class="dot" style="background:#555;"></div>Protection 5 — Regard the Shaytan as an Enemy; Strive for True Servitude to Allah</div>
+      <p style="margin-bottom:12px;">Seek refuge with Allah, put trust in Him, show sincere devotion by doing what He commands and avoiding what He forbids.</p>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"Indeed, Satan is an enemy to you; so take him as an enemy."</span></td><td>Fatir 35:6</td></tr>
+          <tr><td><span class="verse">"Indeed, My servants — no authority will you have over them, except those who follow you of the deviators."</span></td><td>Al-Hijr 15:42</td></tr>
+          <tr><td><span class="verse">"Indeed, there is for him no authority over those who have believed and rely upon their Lord."</span></td><td>An-Nahl 16:99</td></tr>
+          <tr><td>Iblees: <span class="verse">"By Your might, I will surely mislead them all — Except, among them, Your chosen servants."</span></td><td>Saad 38:82-83</td></tr>
+          <tr><td><span class="verse">"And if there comes to you from Satan an evil suggestion, then seek refuge in Allah."</span></td><td>Fussilat 41:36</td></tr>
+          <tr><td>Hadith: When the Shaytan's whispering ("Who created your Lord?") reaches you — seek refuge with Allah and stop the thought.</td><td>Agreed upon</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROTECTION 6 -->
+    <div class="card" style="border-left:4px solid #c44569;">
+      <div class="card-title"><div class="dot" style="background:#c44569;"></div>Protection 6 — Not Following Whims, Speculation, or Blind Following; Rely on Evidence</div>
+      <table class="tbl">
+        <thead><tr><th>Evidence</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><span class="verse">"Then We put you on an ordained way concerning the matter of religion; so follow it and do not follow the inclinations of those who do not know."</span></td><td>Al-Jathiyah 45:18</td></tr>
+          <tr><td><span class="verse">"O David, judge between the people in truth and do not follow your own desire, as it will lead you astray from the way of Allah."</span></td><td>Saad 38:26</td></tr>
+          <tr><td><span class="verse">"And most of them follow not except assumption. Indeed, assumption avails not against the truth at all."</span></td><td>Yunus 10:36</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROTECTION SUMMARY -->
+    <div class="card" style="margin-top:8px;">
+      <div class="card-title"><div class="dot dot-gold"></div>6 Means of Protection — Quick Reference</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Means</th><th>Counters cause(s)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Follow the way of the Prophet ﷺ &amp; Companions; avoid innovation</td><td>2, 6</td></tr>
+          <tr><td>2</td><td>Be cautious of &amp; keep far away from leaders of misguidance</td><td>2</td></tr>
+          <tr><td>3</td><td>Seek knowledge from trustworthy scholars</td><td>1</td></tr>
+          <tr><td>4</td><td>Refrain from extremes in religion</td><td>4</td></tr>
+          <tr><td>5</td><td>Regard Shaytan as enemy; strive for true servitude to Allah</td><td>9</td></tr>
+          <tr><td>6</td><td>Do not follow whims, speculation or blind following — rely on evidence</td><td>3, 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: TAWHID DEFINITION & IMPORTANCE -->
+  <section class="section reveal" id="tawhid-def">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <h2 class="section-title">Definition &amp; Importance of <em>Tawhid</em></h2>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Definition</div>
+      <p><strong>Linguistically:</strong> Tawhid comes from the root <em>wahhada</em> — to make something one, to unite. <br><strong>Islamically:</strong> Singling out Allah alone for all worship, and believing that He alone possesses the attributes of perfection without any partner, equal or rival in His Lordship, Divinity, or Names and Attributes.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="margin-bottom:0; border-top:3px solid var(--gold);">
+        <div class="card-title"><div class="dot dot-gold"></div>Why Tawhid is Central</div>
+        <p>It is the first obligation upon every mukallaf (legally responsible person). It is the foundation upon which all deeds are built — without it, no deed is accepted. It is the message of every single prophet and messenger sent to mankind.</p>
+      </div>
+      <div class="card" style="margin-bottom:0; border-top:3px solid var(--green);">
+        <div class="card-title"><div class="dot dot-green"></div>The Purpose of Creation</div>
+        <p>Allah created jinn and mankind for no other purpose than Tawhid: <span class="verse">"And I did not create the jinn and mankind except to worship Me."</span> (Adh-Dhariyat 51:56) All of creation glorifies Him — the question is whether the human heart consciously embraces it.</p>
+      </div>
+      <div class="card" style="margin-bottom:0; border-top:3px solid var(--red);">
+        <div class="card-title"><div class="dot dot-red"></div>The First Call of Every Prophet</div>
+        <p>Every messenger began with Tawhid before anything else: <span class="verse">"And We certainly sent into every nation a messenger, saying: Worship Allah and avoid Taghut."</span> (An-Nahl 16:36) Tawhid precedes all other obligations.</p>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:28px 0;"><div class="divider-line"></div><div class="divider-ornament">١٣</div><div class="divider-line"></div></div>
+
+    <div class="section-header" style="margin-bottom:20px;">
+      <div class="section-num">13</div>
+      <h2 class="section-title">The Importance of Tawhid &amp; Its Impact on the <em>Individual</em></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>It is the Greatest Obligation</div>
+      <p>The Prophet ﷺ was asked: "Which deed is most beloved to Allah?" He said: <strong>"Iman in Allah and His Messenger."</strong> (Agreed upon) Tawhid — the core of iman — is the foundation all other deeds rest upon. Without it, no deed reaches Allah.</p>
+      <div class="quote-block" style="margin-top:12px;">
+        <span class="verse">"It has been revealed to you and to those before you that if you should associate anything with Allah, your work would surely become worthless, and you would surely be among the losers."</span>
+        <div class="quote-source">Az-Zumar 39:65</div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:28px 0;"><div class="divider-line"></div><div class="divider-ornament">١٤</div><div class="divider-line"></div></div>
+
+    <div class="section-header" style="margin-bottom:20px;">
+      <div class="section-num">14</div>
+      <h2 class="section-title">Tawhid is the Means of Attaining Security in This World &amp; the <em>Hereafter</em></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-green"></div>Security in This World and the Next</div>
+      <div class="quote-block">
+        <span class="verse">"Those who believe and do not mix their belief with injustice (shirk) — those will have security, and they are rightly guided."</span>
+        <div class="quote-source">Al-An'am 6:82</div>
+      </div>
+      <p style="margin-top:12px;">Ibn Mas'ud ؓ explained that "injustice" here means <em>shirk</em> — associating partners with Allah. True security — freedom from anxiety, fear of the future, and punishment — belongs only to those who maintain pure Tawhid.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>It is the Key to Paradise</div>
+      <p>The Prophet ﷺ said: <strong>"Whoever dies knowing that there is no god except Allah will enter Paradise."</strong> (Muslim) And: <strong>"Allah has forbidden the Fire for one who says Laa ilaaha illa Allah, seeking thereby the Face of Allah."</strong> (Agreed upon)</p>
+    </div>
+
+    <div class="divider" style="margin:28px 0;"><div class="divider-line"></div><div class="divider-ornament">١٥</div><div class="divider-line"></div></div>
+
+    <div class="section-header" style="margin-bottom:20px;">
+      <div class="section-num">15</div>
+      <h2 class="section-title">The Impact of Tawhid on the <em>Individual</em></h2>
+    </div>
+
+    <div class="impacts">
+      <div class="impact-card ic-1"><div class="impact-num">1</div><div class="impact-name">Inner Freedom</div><div class="impact-desc">Liberation from slavery to created things — money, people, status — because the heart is attached only to Allah.</div></div>
+      <div class="impact-card ic-2"><div class="impact-num">2</div><div class="impact-name">True Contentment</div><div class="impact-desc">Knowing everything is in Allah's hand produces genuine peace and contentment (ridha) no worldly comfort can give.</div></div>
+      <div class="impact-card ic-3"><div class="impact-num">3</div><div class="impact-name">Courage</div><div class="impact-desc">Fear of Allah alone frees a person from fear of any created being. The muwahhid is not enslaved by his fears.</div></div>
+      <div class="impact-card ic-4"><div class="impact-num">4</div><div class="impact-name">Purposeful Life</div><div class="impact-desc">Every action becomes an act of worship — eating, sleeping, working — when done sincerely for Allah. Life has unified meaning.</div></div>
+      <div class="impact-card ic-5"><div class="impact-num">5</div><div class="impact-name">Expiation of Sins</div><div class="impact-desc">The Prophet ﷺ said: "Whoever says Laa ilaaha illa Allah sincerely — Allah will forbid the Fire for him." Tawhid is the greatest means of forgiveness.</div></div>
+      <div class="impact-card ic-6"><div class="impact-num">6</div><div class="impact-name">Entry into Paradise</div><div class="impact-desc">It is the key to Jannah — the foundational condition without which no other deed grants entry.</div></div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: TAWHID IS ISLAM -->
+  <section class="section reveal" id="tawhid-islam">
+    <div class="section-header">
+      <div class="section-num">16</div>
+      <h2 class="section-title">Explaining that <em>Tawhid is Islam</em></h2>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Core Principle</div>
+      <p>The religion Allah sent with <strong>all</strong> His messengers is Islam — meaning affirming the oneness of Allah by worshipping Him and submitting completely to Him. Every prophet called to the same foundation: Tawhid.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>Prophets Who Called to Islam</div>
+      <p style="margin-bottom:12px;">The Quran records prophet after prophet using the words "Muslim" and "Islam" to describe themselves and their followers — showing the religion is one across all time:</p>
+      <table class="tbl">
+        <thead><tr><th>Prophet</th><th>Statement / Context</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Nuh ﷺ</td><td>"I have been commanded to be of the Muslims"</td><td>Yunus 10:72</td></tr>
+          <tr><td>Ibrahim &amp; Yaqub ﷺ</td><td>Instructed their sons: "do not die except while you are Muslims"</td><td>Al-Baqarah 2:132</td></tr>
+          <tr><td>Ibrahim ﷺ</td><td>"He was neither a Jew nor a Christian… a Muslim submitting to Allah"</td><td>Aal Imran 3:67</td></tr>
+          <tr><td>Yusuf ﷺ</td><td>"Cause me to die a Muslim and join me with the righteous"</td><td>Yusuf 12:101</td></tr>
+          <tr><td>Musa ﷺ</td><td>"If you have believed in Allah, then rely upon Him, if you should be Muslims"</td><td>Yunus 10:84</td></tr>
+          <tr><td>Disciples of Isa ﷺ</td><td>"We have believed in Allah and testify that we are Muslims submitting to Him"</td><td>Aal Imran 3:52</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-green"></div>Laws Differed — Religion Did Not</div>
+      <p>The specific laws (sharīʿah) of each prophet varied — what was lawful or prohibited could differ. But the <em>foundation</em> — Tawhid — was always the same.</p>
+      <div class="quote-block">
+        "The Prophets are like brothers born to co-wives; their mothers are different but their religion is one."
+        <div class="quote-source">— The Prophet ﷺ (Agreed upon)</div>
+      </div>
+      <p>Different "mothers" = different specific laws &nbsp;·&nbsp; Same "religion" = Tawhid as the unchanging foundation.<br>
+      Allah says: <span class="verse">"To each of you We prescribed a law and a method."</span> <em style="font-size:0.82rem; color:var(--text-muted);">(Al-Ma'idah 5:48)</em></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-red"></div>The "Three Heavenly Religions" — A Problematic Phrase</div>
+      <div class="insight" style="margin:0;">
+        <div class="insight-label">Benefit</div>
+        <p>This phrase gives the impression there are valid religions other than Islam. But there is only <strong>one true religion</strong>. Judaism and Christianity are names those communities gave themselves — Allah did not sanction them as separate valid religions. He says: <em>"They say, 'Be Jews or Christians, so you will be guided.'"</em> <span style="opacity:0.6; font-size:0.85rem;">(Al-Baqarah 2:135)</span><br><br>
+        Yes, different laws existed. But the religion — submission to Allah alone — was always one.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-blue"></div>Key Verses to Know</div>
+      <table class="tbl">
+        <thead><tr><th>Verse</th><th>What It Establishes</th></tr></thead>
+        <tbody>
+          <tr><td>Aal Imran 3:19</td><td>Islam is the only religion in Allah's sight</td></tr>
+          <tr><td>Aal Imran 3:85</td><td>No other religion will be accepted from anyone</td></tr>
+          <tr><td>Al-Baqarah 2:136</td><td>All prophets brought the same message; no distinction between them</td></tr>
+          <tr><td>Al-Ma'idah 5:48</td><td>Laws differed — but the foundation (Tawhid) was one</td></tr>
+          <tr><td>Al-Baqarah 2:132</td><td>Ibrahim and Yaqub commanded their sons to die as Muslims</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION: PILLARS OF TAWHID -->
+  <section class="section reveal" id="pillars">
+    <div class="section-header">
+      <div class="section-num">17</div>
+      <h2 class="section-title">The Two Pillars of <em>Tawhid</em></h2>
+    </div>
+
+    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+      <div class="cat-card rub" style="background: linear-gradient(135deg, #c9a84c, #e8c97a);">
+        <div class="cat-label">Pillar 1</div>
+        <div class="cat-name">Negation</div>
+        <div class="cat-arabic">النَّفْي</div>
+        <div class="cat-desc">Abandoning and rejecting everything worshipped other than Allah — whatever it is, and all types of worship.</div>
+        <div class="cat-q">Found in: <em>"Laa ilaaha" — there is no god</em></div>
+      </div>
+      <div class="cat-card ulu" style="background: linear-gradient(135deg, #2d6a4f, #52b788);">
+        <div class="cat-label">Pillar 2</div>
+        <div class="cat-name">Affirmation</div>
+        <div class="cat-arabic">الإِثْبَات</div>
+        <div class="cat-desc">Devoting all types of worship to Allah alone — sincerely, in the manner He prescribed on the lips of His Messengers.</div>
+        <div class="cat-q">Found in: <em>"illa Allah" — except Allah</em></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Why Both Are Required</div>
+      <p>Tawhid cannot be established with only one pillar. <strong>Affirming alone</strong> (saying Allah deserves worship but not rejecting false worship) = incomplete, insufficient for salvation. <strong>Negating alone</strong> (denying all gods without believing in Allah) = pure negation, not Tawhid at all. Only together do they constitute the word of Tawhid.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>The Shahada Contains Both</div>
+      <p>Ash-Shinqeeti said: "To understand <em>Laa ilaaha illa Allah</em>, note that this phrase consists of negation and affirmation." The Arabic construction itself requires both — anyone who knows Arabic will see that the style used includes and requires them together.</p>
+      <div class="quote-block" style="margin-top:12px;">
+        <span style="font-size:1.5rem; font-family:'Amiri',serif; color:var(--gold); display:block; margin-bottom:6px;">لَا إِلَٰهَ إِلَّا ٱللَّٰه</span>
+        <strong style="color:var(--red);">Laa ilaaha</strong> — Negation: no god (rejection of all false worship)<br>
+        <strong style="color:var(--green);">illa Allah</strong> — Affirmation: except Allah (devotion of all worship to Him alone)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-green"></div>The Pattern Across Quranic Verses</div>
+      <p style="margin-bottom:14px;">Every verse on Tawhid contains both pillars — this is not coincidence, it is the Quran consistently teaching the two-part structure:</p>
+      <table class="tbl">
+        <thead><tr><th>Verse</th><th>Negation</th><th>Affirmation</th></tr></thead>
+        <tbody>
+          <tr><td>An-Nahl 16:36</td><td>"avoid Taghut"</td><td>"Worship Allah"</td></tr>
+          <tr><td>An-Nisa 4:36</td><td>"associate nothing with Him"</td><td>"Worship Allah"</td></tr>
+          <tr><td>Az-Zukhruf 43:26-27 (Ibrahim)</td><td>"I am disassociated from what you worship"</td><td>"Except for He who created me"</td></tr>
+          <tr><td>Al-Baqarah 2:256</td><td>"disbelieves in Taghut"</td><td>"believes in Allah"</td></tr>
+          <tr><td>Hud 11:26</td><td>(prohibition on any other worship)</td><td>"That you not worship except Allah"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-blue"></div>Negation = Disbelief in Taghut &nbsp;·&nbsp; Affirmation = Belief in Allah</div>
+      <div class="quote-block">
+        "So whoever disbelieves in Taghut and believes in Allah has grasped the most trustworthy handhold."
+        <div class="quote-source">Al-Baqarah 2:256 — "The most trustworthy handhold" is Laa ilaaha illa Allah</div>
+      </div>
+      <p>Belief in Allah alone is only sound on the condition that one rejects and disbelieves in Taghut (false gods). An-Nahl 16:36 confirms this was the message of every single prophet: <span class="verse">"Worship Allah and avoid Taghut."</span></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-red"></div>Benefit: "Freedom of Belief" &amp; Tawhid</div>
+      <div class="insight" style="margin:0;">
+        <div class="insight-label">Benefit</div>
+        <p>"Freedom of belief" as a concept approves of everything worshipped besides Allah, and prevents others from declaring false worship to be false. This directly contradicts the <strong>negation pillar</strong> of Tawhid, which is not optional — it is half the shahada. A believer in Tawhid is required to declare openly his disavowal of disbelief (kufr) and Taghut. This is the clear truth.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION 1: CATEGORIES -->
+  <section class="section reveal" id="categories">
+    <div class="section-header">
+      <div class="section-num">18</div>
+      <h2 class="section-title">The Three Categories of <em>Tawhid</em></h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="cat-card rub">
+        <div class="cat-label">Category 1</div>
+        <div class="cat-name">Rububiyah</div>
+        <div class="cat-arabic">تَوْحِيد الرُّبُوبِيَّة</div>
+        <div class="cat-desc">Oneness of Lordship — affirming that Allah alone creates, provides, controls, and sustains all of creation.</div>
+        <div class="cat-q">Core question: <em>Who runs everything?</em></div>
+      </div>
+      <div class="cat-card ulu">
+        <div class="cat-label">Category 2</div>
+        <div class="cat-name">Uluhiyah</div>
+        <div class="cat-arabic">تَوْحِيد الأُلُوهِيَّة</div>
+        <div class="cat-desc">Oneness of Divinity — directing all worship, love, fear, hope and devotion exclusively to Allah alone.</div>
+        <div class="cat-q">Core question: <em>Who deserves worship?</em></div>
+      </div>
+      <div class="cat-card asma">
+        <div class="cat-label">Category 3</div>
+        <div class="cat-name">Al-Asma wa's-Sifat</div>
+        <div class="cat-arabic">تَوْحِيد الأَسْمَاء وَالصِّفَات</div>
+        <div class="cat-desc">Oneness of Names & Attributes — affirming Allah's names and attributes without distortion or likening them to creation.</div>
+        <div class="cat-q">Core question: <em>Who is Allah?</em></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Key Insight</div>
+      <p>The three categories are not separate islands — Rububiyah is the <strong>intellectual foundation</strong>, al-Asma wa's-Sifat is the <strong>relational dimension</strong>, and Uluhiyah is the <strong>practical core</strong>. Knowing Allah is the only Rabb must logically lead you to worship Him alone.</p>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Category</th><th>Addresses</th><th>Expressed by</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Rububiyah</td><td>What Allah does</td><td>Belief in creation, sovereignty, control</td></tr>
+        <tr><td>Uluhiyah</td><td>Who receives worship</td><td>Prayer, tawakkul, love, fear, du'a — all for Allah alone</td></tr>
+        <tr><td>Al-Asma wa's-Sifat</td><td>Who Allah is</td><td>Affirming His names without distortion or likening</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION 2: RUBUBIYAH -->
+  <section class="section reveal" id="rububiyah">
+    <div class="section-header">
+      <div class="section-num">19</div>
+      <h2 class="section-title">Tawhid ar-Rububiyah — The Three Pillars</h2>
+    </div>
+
+    <p style="margin-bottom:20px; font-size:0.95rem; color:var(--text-muted);">Rububiyah rests on three things that are affirmed exclusively for Allah:</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🌌</div>
+        <div class="pillar-name">1. Creation</div>
+        <div class="pillar-desc">Allah alone brings things into existence from nothing (ex nihilo). Human "creation" is only transformation — reshaping what already exists. Allah creates by saying "Be!" and it is.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">👑</div>
+        <div class="pillar-name">2. Sovereignty</div>
+        <div class="pillar-desc">Allah alone is sovereign — all dominion belongs to Him. He gives sovereignty to whom He wills and takes it from whom He wills. No one shares in His kingdom.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⚙️</div>
+        <div class="pillar-name">3. Control</div>
+        <div class="pillar-desc">Allah alone controls all things and directs the universe — the sun, moon, provision, life, death, victory, guidance of hearts — every affair is in His hand.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-gold"></div>The Logical Flow</div>
+      <p>Creation → Because He created everything, dominion belongs entirely to Him. Sovereignty → Because He owns it all, He alone manages all affairs. Control → This drives you back to Uluhiyah: if only He controls, only He deserves your worship and reliance.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-green"></div>Important Distinction: Human "Creation"</div>
+      <p>When creation is attributed to humans, it means <em>transformation</em> — turning clay into a jug, wood into a wheel. When attributed to Allah, it means origination from absolute nothing. The word is the same in Arabic; the reality it points to is entirely different. This is why "the best of creators" (al-Mu'minun 23:14) does not imply others share in divine creation.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-red"></div>Ibn al-Qayyim's Definition of True Tawhid</div>
+      <div class="quote-block">
+        "Tawhid does not mean merely affirming that there is no creator except Allah... Rather Tawhid includes loving Allah, submitting to Him, humbling oneself before Him, obeying Him completely, worshipping Him alone with sincere devotion and seeking His pleasure in all that one says and does."
+        <div class="quote-source">— Ibn al-Qayyim رحمه الله</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION 3: DISBELIEVERS -->
+  <section class="section reveal" id="disbelievers">
+    <div class="section-header">
+      <div class="section-num">20</div>
+      <h2 class="section-title">The Disbelievers & <em>Rububiyah</em></h2>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Critical Point</div>
+      <p>Affirming Rububiyah alone does <strong>NOT</strong> make someone Muslim, does NOT grant salvation, and does NOT earn Paradise. The disbelievers and polytheists acknowledged it — yet Allah ruled they would abide in Hellfire forever. <em>(al-Bayinah 98:6)</em></p>
+    </div>
+
+    <p style="margin-bottom:16px; font-size:0.95rem;">Allah uses the polytheists' own admissions against them in the Quran — 5 key verses:</p>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>#</th><th>Verse</th><th>What the disbelievers affirm</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Luqman 31:25</td><td>Allah created the heavens and earth</td></tr>
+        <tr><td>2</td><td>al-Mu'minun 23:88-89</td><td>All dominion belongs to Allah; He protects while none can protect against Him</td></tr>
+        <tr><td>3</td><td>al-Hijr 15:39</td><td>Even Iblees called Allah "My Lord"</td></tr>
+        <tr><td>4</td><td>al-Ankabut 29:61</td><td>Allah created the heavens, earth, sun and moon — "Then how are they deluded?"</td></tr>
+        <tr><td>5</td><td>Yunus 10:31</td><td>Allah provides, controls hearing & sight, brings life from death, arranges every matter</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <div class="card-title"><div class="dot dot-blue"></div>The Deep Implication</div>
+      <p>Kufr and shirk are not primarily an intellectual problem about whether Allah exists — they are a <strong>worship problem</strong>. The failure is always in Uluhiyah. This is why the kalimah is <em>Lā ilāha illAllāh</em> — not "Lā Rabba illAllāh." Everyone more or less concedes the Lord part. The revolutionary, demanding claim is: there is nothing deserving worship except Allah.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION 4: 10 IMPACTS -->
+  <section class="section reveal" id="impacts">
+    <div class="section-header">
+      <div class="section-num">21</div>
+      <h2 class="section-title">10 Impacts of Affirming <em>Rububiyah</em> on Faith</h2>
+    </div>
+
+    <p style="margin-bottom: 20px; font-size:0.95rem; color:var(--text-muted);">These are the natural fruits that grow in the heart and limbs of one who truly internalizes that Allah is the only Rabb:</p>
+
+    <div class="impacts">
+      <div class="impact-card ic-1">
+        <div class="impact-num">1</div>
+        <div class="impact-name">Love (Maḥabbah)</div>
+        <div class="impact-desc">Because He cares for, provides and sustains you — the believers are strongest in love for Allah. <em>(al-Baqarah 2:165)</em></div>
+      </div>
+      <div class="impact-card ic-2">
+        <div class="impact-num">2</div>
+        <div class="impact-name">Veneration (Taʿẓīm)</div>
+        <div class="impact-desc">He has no son, no partner, no weakness — utter majesty that demands glorification. <em>(al-Isra 17:111)</em></div>
+      </div>
+      <div class="impact-card ic-3">
+        <div class="impact-num">3</div>
+        <div class="impact-name">Tawakkul (Trust)</div>
+        <div class="impact-desc">He holds the forelock of every creature — so delegate all your affairs to Him. <em>(Hud 11:56)</em></div>
+      </div>
+      <div class="impact-card ic-4">
+        <div class="impact-num">4</div>
+        <div class="impact-name">Seeking Help in Hardship</div>
+        <div class="impact-desc">He is the only one who can truly help — so run to Him in crisis, not away. <em>(al-Anfal 8:9)</em></div>
+      </div>
+      <div class="impact-card ic-5">
+        <div class="impact-num">5</div>
+        <div class="impact-name">Repentance (Tawbah)</div>
+        <div class="impact-desc">Humbling yourself before Him, acknowledging wrongs — as Adam and Hawwa modelled. <em>(al-A'raf 7:23)</em></div>
+      </div>
+      <div class="impact-card ic-6">
+        <div class="impact-num">6</div>
+        <div class="impact-name">Submission (Islām)</div>
+        <div class="impact-desc">Knowing He is the Rabb makes submission rational — Ibrahim said "I submit to the Lord of the worlds." <em>(al-Baqarah 2:131)</em></div>
+      </div>
+      <div class="impact-card ic-7">
+        <div class="impact-num">7</div>
+        <div class="impact-name">Fear (Khawf)</div>
+        <div class="impact-desc">All power belongs to Him — a reverent fear that keeps you from disobedience. <em>(al-Ma'idah 5:28)</em></div>
+      </div>
+      <div class="impact-card ic-8">
+        <div class="impact-num">8</div>
+        <div class="impact-name">Contemplation (Tafakkur)</div>
+        <div class="impact-desc">Signs in the heavens, earth, rain, wind — for people who use reason. Rububiyah makes you an observer. <em>(al-Baqarah 2:164)</em></div>
+      </div>
+      <div class="impact-card ic-9">
+        <div class="impact-num">9</div>
+        <div class="impact-name">Sincerity (Ikhlāṣ)</div>
+        <div class="impact-desc">Allah alone is the Creator — so orient entirely toward Him. Your worship becomes unified, not scattered. <em>(al-An'am 6:79)</em></div>
+      </div>
+      <div class="impact-card ic-10">
+        <div class="impact-num">10</div>
+        <div class="impact-name">Acceptance of Qadar</div>
+        <div class="impact-desc">All that happens is by His will — producing ṣabr and riḍā. "Indeed we belong to Allah and to Him we return." <em>(al-Baqarah 2:155-156)</em></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title"><div class="dot dot-gold"></div>Memory Framework</div>
+      <p><strong>Heart States (1, 2, 7):</strong> Love, Veneration, Fear &nbsp;·&nbsp; <strong>Actions in Hardship (3, 4, 5, 6):</strong> Tawakkul, Seeking Help, Repentance, Submission &nbsp;·&nbsp; <strong>Mind & Orientation (8, 9, 10):</strong> Contemplation, Sincerity, Acceptance of Qadar. Every impact is just a different expression of the same conviction: Allah alone has power, provides, and controls.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION 5: EVIDENCE -->
+  <section class="section reveal" id="evidence">
+    <div class="section-header">
+      <div class="section-num">22–24</div>
+      <h2 class="section-title">Evidence for Allah's Existence — <em>Beyond Religious Texts</em></h2>
+    </div>
+
+    <p style="margin-bottom:20px; font-size:0.95rem; color:var(--text-muted);">When speaking with nonbelievers who don't accept religious texts, three types of evidence stand on their own:</p>
+
+    <div class="evidence-cards">
+      <div class="ev-card e1" data-num="1">
+        <div class="ev-subtitle">Evidence 1</div>
+        <div class="ev-title">Fitrah — Innate Human Nature</div>
+        <div class="ev-body">Every child is born with an innate inclination to believe in the Creator — without being taught. The Prophet ﷺ said: "Every child is born in a state of fitrah, then his parents make him into a Jew, Christian or Zoroastrian." He did not say "or Muslim" because the child is already Muslim by nature.</div>
+        <div class="ev-examples">
+          <div class="ev-ex">In extreme crisis, even hardened disbelievers instinctively call on Allah</div>
+          <div class="ev-ex">At sea during a storm, they pray sincerely — then on land they go back to shirk (al-Isra 17:67)</div>
+          <div class="ev-ex">Fitrah left alone would naturally arrive at Tawhid — shirk requires external conditioning</div>
+        </div>
+      </div>
+      <div class="ev-card e2" data-num="2">
+        <div class="ev-subtitle">Evidence 2</div>
+        <div class="ev-title">Reason & Common Sense</div>
+        <div class="ev-body">Every created thing must have a creator — a fact accepted by all sound reasoning. The universe is far more complex than a footprint or dung, yet we accept those as evidence of a passerby or a camel without hesitation.</div>
+        <div class="ev-examples">
+          <div class="ev-ex">The Bedouin: stars, terrain, and waves indicate the All-Knowing just as dung indicates a camel</div>
+          <div class="ev-ex">The Scholar's boat: atheists denied a universe can have no creator, yet rejected a boat sailing itself</div>
+          <div class="ev-ex">We don't accept "it happened by itself" for simple things — how can we for the entire universe?</div>
+        </div>
+      </div>
+      <div class="ev-card e3" data-num="3">
+        <div class="ev-subtitle">Evidence 3</div>
+        <div class="ev-title">Tangible, Visible Evidence</div>
+        <div class="ev-body">Two types: (1) Answered prayers — Allah responds to the desperate who call upon Him, as seen throughout history and today. (2) Miracles of the Prophets — things beyond human capability, caused by Allah to support His messengers.</div>
+        <div class="ev-examples">
+          <div class="ev-ex">Musa: the sea split into 12 dry paths (ash-Shu'ara 26:63)</div>
+          <div class="ev-ex">Isa: brought the dead back to life — by Allah's permission (Aal Imran 3:49)</div>
+          <div class="ev-ex">Muhammad ﷺ: split the moon — seen by the Quraysh (al-Qamar 54:1-2)</div>
+          <div class="ev-ex">Yunus saved from the whale's belly when he called out in the darknesses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title"><div class="dot dot-gold"></div>Together They Cover Every Dimension</div>
+      <p><strong>Fitrah</strong> — addresses the heart/soul (suppressed only by external conditioning) &nbsp;·&nbsp; <strong>Reason</strong> — addresses the intellect (denied only by refusing to think) &nbsp;·&nbsp; <strong>Tangible</strong> — addresses experience and observation (denied only by rejecting what you see). No human being is left without proof.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal"><div class="divider-line"></div><div class="divider-ornament">✦</div><div class="divider-line"></div></div>
+  <!-- SECTION 7: QUIZ -->
+  <section class="section reveal" id="quiz">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2 class="section-title">Test Your <em>Knowledge</em></h2>
+    </div>
+
+    <div id="quiz-section">
+      <div id="quiz-body">
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback"></div>
+        <div class="quiz-nav">
+          <div class="quiz-progress" id="q-progress"></div>
+          <button class="btn btn-gold" id="q-next" style="display:none">Next →</button>
+        </div>
+      </div>
+      <div class="score-display" id="score-display">
+        <div class="score-num" id="score-num"></div>
+        <p style="color:var(--text-muted); margin-top:8px;" id="score-msg"></p>
+        <button class="btn btn-gold" style="margin-top:20px" onclick="startQuiz()">Restart Quiz</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div style="color:var(--gold); font-family:'Amiri',serif; font-size:1.2rem; margin-bottom:6px;">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ</div>
+  Tawhid Revision Guide · Based on scholarly works on Islamic Monotheism
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── NAV ACTIVE ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── QUIZ DATA ──
+  const questions = [
+    {
+      q: "What are the three categories of Tawhid?",
+      opts: [
+        "Rububiyah, Uluhiyah, al-Asma wa's-Sifat",
+        "Iman, Islam, Ihsan",
+        "Salah, Zakah, Sawm",
+        "Fitrah, Reason, Miracles"
+      ],
+      ans: 0,
+      exp: "The scholars divided Tawhid into: (1) Rububiyah — Oneness of Lordship, (2) Uluhiyah — Oneness of Divinity, (3) al-Asma wa's-Sifat — Oneness of Names and Attributes."
+    },
+    {
+      q: "Which category of Tawhid do the disbelievers and even Iblees affirm?",
+      opts: ["Uluhiyah", "Al-Asma wa's-Sifat", "Rububiyah", "None of the above"],
+      ans: 2,
+      exp: "Even Iblees called Allah 'My Lord' (al-Hijr 15:39). The polytheists affirmed Allah as Creator, Provider and Sovereign. Rububiyah is so self-evident it cannot be denied — the failure is always in Uluhiyah."
+    },
+    {
+      q: "Why is Rububiyah alone NOT sufficient for salvation?",
+      opts: [
+        "Because it is only affirmed in the mind, not the heart",
+        "Because disbelievers and polytheists also affirm it, yet Allah ruled they will abide in Hellfire",
+        "Because Rububiyah is not part of Tawhid",
+        "Because it must be declared in Arabic"
+      ],
+      ans: 1,
+      exp: "The disbelievers affirm Rububiyah yet Allah says they will be in Hellfire forever (al-Bayinah 98:6). True Tawhid requires Uluhiyah — directing all worship, love, and obedience to Allah alone."
+    },
+    {
+      q: "What are the three pillars of Rububiyah?",
+      opts: [
+        "Fitrah, Reason, Miracles",
+        "Love, Fear, Hope",
+        "Creation, Sovereignty, Control",
+        "Prayer, Fasting, Zakah"
+      ],
+      ans: 2,
+      exp: "Rububiyah is based on: (1) Creation — Allah alone brings things from nothing, (2) Sovereignty — all dominion belongs to Him, (3) Control — He alone directs all affairs of the universe."
+    },
+    {
+      q: "The Bedouin's argument ('dung indicates a camel passed') is an example of which type of evidence for Allah's existence?",
+      opts: ["Fitrah", "Tangible/visible evidence", "Reason and common sense", "Prophetic miracles"],
+      ans: 2,
+      exp: "The Bedouin used reason and common sense — every effect has a cause. If dung indicates a camel, then the heavens with stars, the earth with terrain, and the sea with waves indicate the All-Knowing, All-Aware."
+    },
+    {
+      q: "According to the text, what is the religion Allah sent with ALL His messengers?",
+      opts: ["A different religion for each era", "Islam — submission to Allah alone", "The religion of Ibrahim only", "The Abrahamic faiths collectively"],
+      ans: 1,
+      exp: "The text states: 'The religion with which Allah sent His messengers, and with which He sent down His Books, is Islam.' Every prophet — from Nuh to Muhammad ﷺ — called to the same foundation: Tawhid."
+    },
+    {
+      q: "What is the meaning of the hadith: 'The Prophets are like brothers born to co-wives; their mothers are different but their religion is one'?",
+      opts: [
+        "The prophets were all from the same bloodline",
+        "The specific laws (shariah) differed, but the foundation of Tawhid was always the same",
+        "All prophets had the same laws but different names for them",
+        "The prophets disagreed on the core of religion"
+      ],
+      ans: 1,
+      exp: "Different 'mothers' represent the different specific laws (shariah) each prophet brought. The shared 'religion' is Tawhid — the same unifying foundation across all prophets and all times."
+    },
+    {
+      q: "Why is the phrase 'the three heavenly religions' considered problematic?",
+      opts: [
+        "Because there are actually five heavenly religions",
+        "Because it suggests valid religions exist other than Islam, when in fact there is only one true religion",
+        "Because Judaism and Christianity are not mentioned in the Quran",
+        "Because the phrase was invented by orientalists"
+      ],
+      ans: 1,
+      exp: "The text argues the phrase gives the impression there are valid religions besides Islam. But 'there is no true religion except Islam' — the laws varied, the religion (submission to Allah alone) was always one. Allah did not name them Judaism or Christianity; those peoples named themselves."
+    },
+    {
+      q: "The two pillars of Tawhid are:",
+      opts: ["Iman and Ihsan", "Rububiyah and Uluhiyah", "Negation and Affirmation", "Knowledge and Action"],
+      ans: 2,
+      exp: "Tawhid has two pillars without which it cannot be established: (1) Negation — rejecting all false objects of worship, and (2) Affirmation — devoting all worship sincerely to Allah alone. Both must be present together."
+    },
+    {
+      q: "In 'Laa ilaaha illa Allah', which part is the negation and which is the affirmation?",
+      opts: [
+        "'Laa ilaaha' is affirmation; 'illa Allah' is negation",
+        "'Laa ilaaha' is negation; 'illa Allah' is affirmation",
+        "Both parts are affirmation",
+        "The entire phrase is negation"
+      ],
+      ans: 1,
+      exp: "'Laa ilaaha' (there is no god) = negation — rejecting all false deities. 'Illa Allah' (except Allah) = affirmation — directing all worship to Him alone. Ash-Shinqeeti noted the Arabic construction itself requires both, together."
+    },
+    {
+      q: "In an-Nahl 16:36 ('Worship Allah and avoid Taghut'), which element represents the negation pillar?",
+      opts: ["'Worship Allah'", "'avoid Taghut'", "The entire verse equally", "Neither — this verse is about something else"],
+      ans: 1,
+      exp: "The text explicitly labels it: 'The affirmation is seen in the words: {Worship Allah}. The negation is seen in the words: {and avoid Taghut}.' This verse, sent to every nation, contains both pillars."
+    },
+    {
+      q: "Someone sincerely believes Allah is the only Creator and Provider, but does not actively reject false worship. According to this material, what is the status of their Tawhid?",
+      opts: [
+        "Their Tawhid is complete — belief in Allah is sufficient",
+        "Their Tawhid is incomplete — affirmation without negation is not enough for salvation",
+        "They are a disbeliever",
+        "They need only add the five pillars to complete their faith"
+      ],
+      ans: 1,
+      exp: "The text states: 'whoever affirms only that Allah is deserving of worship, without believing in definitive terms that turning to anything other than Him in worship is false, has not yet believed in the word of Tawhid by virtue of which he will be able to attain salvation.' Negation is not optional."
+    },
+    {
+      q: "What is the Arabic term for the innate human nature that inclines toward belief in Allah?",
+      opts: ["Haneefiyyah", "Fitrah", "Tawakkul", "Ikhlās"],
+      ans: 1,
+      exp: "Fitrah is the sound human nature created in every person — it has the innate ability to accept the true religion. Haneefiyyah refers specifically to the religion of inclining toward truth (Islam). Both appear in ar-Rum 30:30."
+    },
+    {
+      q: "The Prophet ﷺ said: 'Every newborn is born in a state of fitrah, then his parents make him a Jew, Christian or Zoroastrian.' Why did he NOT say 'or they make him a Muslim'?",
+      opts: [
+        "Because Islam did not exist before the Prophet ﷺ",
+        "Because the child is already Muslim by nature — Islam is the fitrah itself",
+        "Because parents cannot influence a child's religion",
+        "Because the hadith is only about non-Muslim children"
+      ],
+      ans: 1,
+      exp: "The Prophet ﷺ omitted 'or they make him a Muslim' because the child is ALREADY Muslim by nature. Fitrah IS Islam. The parents only change what is already there. Shirk and kufr are deformities of the fitrah — not its natural state."
+    },
+    {
+      q: "In the Hadith Qudsi about fitrah, Allah says 'I have created My slaves as hunafa.' What does 'hunafa' mean?",
+      opts: [
+        "Pure and sinless",
+        "Inclined toward truth, turning away from all false religions toward Islam",
+        "Obedient worshippers",
+        "People of the Book"
+      ],
+      ans: 1,
+      exp: "Hunafa (sing. Haneef) means one who inclines away from all other religions and inclines toward the sound religion of Islam. Allah created all humans this way — it is the devils who come and corrupt them."
+    },
+    {
+      q: "What are the two sources of sound aqeedah?",
+      opts: [
+        "The Quran and scholarly consensus (ijma')",
+        "The Quran and the Sound Prophetic Sunnah",
+        "The Sunnah and the statements of the Sahabah",
+        "Reason and revelation"
+      ],
+      ans: 1,
+      exp: "The two sources of sound aqeedah are: (1) The Noble Quran — the miraculous words of Allah, and (2) The Sound Prophetic Sunnah — that which is proven from the Prophet ﷺ via sound isnad, whether words, deeds or approvals."
+    },
+    {
+      q: "Which verse proves the Quran is protected from tampering and distortion?",
+      opts: ["Al-A'raf 7:3", "Al-Hijr 15:9", "Al-Furqan 25:1", "At-Tariq 86:13-14"],
+      ans: 1,
+      exp: "Al-Hijr 15:9: 'Indeed, it is We who sent down the Qur'an and indeed, We will be its guardian.' This is the third evidence for the Quran as a source — its preservation from corruption is guaranteed by Allah Himself."
+    },
+    {
+      q: "What does al-Furqan mean, and why is it applied to the Quran?",
+      opts: [
+        "The Recitation — because it is recited in prayer",
+        "The Criterion — because Allah used it to differentiate between truth and falsehood",
+        "The Guidance — because it guides to Paradise",
+        "The Warning — because it warns of the Hellfire"
+      ],
+      ans: 1,
+      exp: "Al-Furqan means the Criterion — derived from the Arabic root meaning to differentiate (farraqa). It is applied to the Quran because Allah used it to distinguish truth from falsehood. Evidence: al-Furqan 25:1."
+    },
+    {
+      q: "The Prophet ﷺ said: 'I have been given the Book and something like it with it.' What does 'something like it' refer to?",
+      opts: ["The consensus of the Sahabah", "The Sunnah", "The previous scriptures", "The hadith of Jibril"],
+      ans: 1,
+      exp: "The text explicitly states: '«and something like it with it» means the Sunnah.' This hadith (narrated by al-Miqdam ibn Ma'di Karib) establishes that the Sunnah was given alongside the Quran as revelation of equal authority."
+    },
+    {
+      q: "What is the fitrah, according to this material?",
+      opts: [
+        "The Islamic law given to each prophet",
+        "Sound human nature created in all people, with the ability to accept the true religion",
+        "The rational proof for Allah's existence",
+        "The covenant Allah took from the souls before creation"
+      ],
+      ans: 1,
+      exp: "Fitrah is sound human nature which is created in all people and which has the ability to accept the true religion — Islam. This is why the Prophet ﷺ said every child is born in fitrah; external conditions (parents, environment) override it, not the other way around."
+    },
+    {
+      q: "Why did the Prophet ﷺ NOT say 'then his parents make him a Muslim' in the fitrah hadith?",
+      opts: [
+        "Because children cannot be Muslim until they choose",
+        "Because the child is already Muslim by nature — fitrah is Islam",
+        "Because Islam requires a declaration",
+        "Because parents cannot influence a child's religion"
+      ],
+      ans: 1,
+      exp: "He didn't say it because the child is already in a state of fitrah = Islam. The hadith only lists what parents can change the child INTO — Jew, Christian, Zoroastrian. The fitrah (Islam) is the default that requires no addition."
+    },
+    {
+      q: "What does 'Hunafa' (sing. Hanif) mean in the context of the Hadith Qudsi about fitrah?",
+      opts: [
+        "Monotheists who follow Ibrahim's specific law",
+        "Those who incline away from all other religions toward the sound religion of Islam",
+        "People of the book who believe in Allah",
+        "Those who perform Hajj"
+      ],
+      ans: 1,
+      exp: "Hunafa (sing. Hanif) refers to one who inclines away from all false religions and inclines toward the sound religion of Islam. In the Hadith Qudsi, Allah says He created all His slaves as hunafa — but the devils drive them away."
+    },
+    {
+      q: "What is the definition of the 'sound (sahih) Prophetic Sunnah' given in the text?",
+      opts: [
+        "Everything narrated from the Prophet's companions",
+        "Only the hadith found in Bukhari and Muslim",
+        "What is proven to be narrated from the Prophet ﷺ via a sound chain of narrators — his words, deeds, or approvals",
+        "The six major hadith collections"
+      ],
+      ans: 2,
+      exp: "The sound Sunnah is defined as: that which is proven to be narrated from the Prophet ﷺ via a sound chain (isnad), including his words, deeds, and what he approved of. The key condition is the sound isnad."
+    },
+    {
+      q: "Which verse commands following the Prophet's teaching and is evidence that the Sunnah is a source of aqeedah?",
+      opts: [
+        "Al-Hijr 15:9",
+        "Al-Hashr 59:7 — 'Whatever the Messenger gives you — take it'",
+        "Al-Furqan 25:1",
+        "Ar-Rum 30:30"
+      ],
+      ans: 1,
+      exp: "Al-Hashr 59:7 — 'And whatever the Messenger has given you — take; and what he has forbidden you — refrain from' — is the primary Quranic proof that the Sunnah is binding and is a source from which aqeedah must be taken."
+    },
+    {
+      q: "The Prophet ﷺ said: 'I have been given the Book and something like it.' What does 'something like it' refer to?",
+      opts: ["The Torah", "The Sunnah", "The sayings of the Companions", "The scholarly consensus (ijma')"],
+      ans: 1,
+      exp: "The Prophet ﷺ confirmed he was given the Quran AND the Sunnah — and the Sunnah was given 'something like' the authority of the Quran alongside it. This hadith is one of the strongest proofs that the Sunnah must be accepted as binding evidence."
+    },
+    {
+      q: "Which of the following is NOT one of the 7 reasons the Quran is a source of aqeedah, according to this section?",
+      opts: [
+        "It is protected from tampering and distortion (Al-Hijr 15:9)",
+        "It is the criterion (al-Furqan) distinguishing truth from falsehood",
+        "It was memorised by the Companions word for word",
+        "It is the judge explaining and clarifying all matters (Al-An'am 6:114)"
+      ],
+      ans: 2,
+      exp: "The 7 reasons given are all Quranic/theological — the memorisation by Companions is a historical fact but not one of the 7 listed reasons. The 7 are: commands following it, truthfulness, divine protection, judge/clarifier, al-Furqan criterion, reference in disputes, definitive/decisive word."
+    },
+    {
+      q: "What are the three names given to the Salaf (righteous early generations)?",
+      opts: [
+        "The Companions, the Successors, and the Followers",
+        "Ahl as-Sunnah wa'l-Jama'ah, the Saved Sect, and the Prevailing Group",
+        "The Scholars, the Jurists, and the Hadith Masters",
+        "The Mujtahids, the Muqallids, and the Mujaddids"
+      ],
+      ans: 1,
+      exp: "The Salaf have three names: (1) Ahl as-Sunnah wa'l-Jama'ah — because of their adherence to the Sunnah and unity in ijma', (2) The Saved Sect (al-Firqah an-Najiyah) — from the 73-sects hadith, (3) The Prevailing Group (at-Ta'ifah al-Mansura) — they prevail until the Hour begins."
+    },
+    {
+      q: "The Prophet ﷺ said: 'This ummah will be divided into 73 sects — all will be in the Fire except one.' Who is that one?",
+      opts: [
+        "Those who follow any of the four madhabs",
+        "The main body of the Muslims (jama'ah)",
+        "The scholars and hadith masters only",
+        "Those who perform all five pillars"
+      ],
+      ans: 1,
+      exp: "The saved group is described as 'the main body of the Muslims (jama'ah)' — i.e. Ahl as-Sunnah wa'l-Jama'ah who adhere to the Sunnah of the Prophet ﷺ and the consensus of the scholars. This is narrated by Ahmad and Tirmidhi, classed as hasan by al-Albani."
+    },
+    {
+      q: "Which verse is used to prove that following 'other than the way of the believers' leads to punishment, making ijma' binding?",
+      opts: ["Al-Ahzab 33:36", "An-Nisa 4:115", "An-Nur 24:51", "Al-Hujurat 49:1"],
+      ans: 1,
+      exp: "An-Nisa 4:115: 'Whoever opposes the Messenger after guidance has become clear and follows other than the way of the believers — We will give him what he has taken and drive him into Hell.' This shows that the way of the believers (ijma') is binding alongside the Messenger's guidance."
+    },
+    {
+      q: "What is the limit of reason (aql) in learning aqeedah?",
+      opts: [
+        "Reason can learn all of aqeedah — revelation only confirms what reason discovers",
+        "Reason can comprehend some general facts, but the details can only be learned from Quran and Sunnah",
+        "Reason has no role in aqeedah whatsoever",
+        "Reason and revelation are equal sources of aqeedah"
+      ],
+      ans: 1,
+      exp: "Reason can comprehend some facts established by aqeedah (Allah's existence, oneness, etc.), but it cannot learn the details on its own. Details of the unseen, the Hereafter, and Allah's attributes can only be known from Quran and Sunnah — reason is far removed from that realm."
+    },
+    {
+      q: "If a sound religious text and sound reasoning appear to contradict, what does Ahl as-Sunnah say?",
+      opts: [
+        "Reason takes precedence because it is more accessible",
+        "The contradiction is accepted as a mystery of faith",
+        "The text takes precedence; and a true contradiction between sound text and sound reason is actually impossible",
+        "Both are set aside until scholars resolve it"
+      ],
+      ans: 2,
+      exp: "Ahl as-Sunnah give precedence to the text: (1) text doesn't change, reason does; (2) text is infallible, reason is not. Furthermore, Ibn Taymiyyah said it is impossible for sound reasoning to truly contradict sound religious texts — any apparent contradiction comes from either an unsound text or flawed reasoning contaminated by desires."
+    },
+    {
+      q: "What does Principle 1 of Ahl as-Sunnah (submitting to all texts) require one to keep silent about?",
+      opts: [
+        "Controversial political issues",
+        "What Allah and His Messenger kept silent about — not speaking about matters beyond what is revealed",
+        "Any issue not agreed upon by the four madhabs",
+        "Matters of fiqh that are disputed"
+      ],
+      ans: 1,
+      exp: "Principle 1 implies three things: affirm what Allah and His Messenger affirmed, negate what they negated, and keep silent about what they kept silent about. Allah says: 'Do not pursue that of which you have no knowledge.' (Al-Isra 17:36)"
+    },
+    {
+      q: "Why were 'the nations before you doomed,' according to the hadith in Principle 2?",
+      opts: [
+        "Because they abandoned prayer and fasting",
+        "Because they differed from their prophets and quoted parts of their Books to contradict other parts",
+        "Because they followed blind imitation of their scholars",
+        "Because they mixed religion with politics"
+      ],
+      ans: 1,
+      exp: "The Prophet ﷺ warned: 'The nations before you were doomed because of their differing from their prophets and their quoting parts of the Books to contradict other parts.' The Quran's parts confirm each other — they do not contradict. This is why Ahl as-Sunnah gather ALL texts on an issue, not just selected ones."
+    },
+    {
+      q: "What are the three names of the Salaf (early righteous generations) and what does each name refer to?",
+      opts: [
+        "Ahl al-Hadith, Ahl al-Fiqh, Ahl al-Kalam",
+        "Ahl as-Sunnah wa'l-Jama'ah (adherence to Sunnah), The Saved Sect (from Fire), The Prevailing Group (until Hour)",
+        "The Companions, The Successors, The Followers of Successors",
+        "Ahl al-Quran, Ahl al-Ijma', Ahl al-Ijtihad"
+      ],
+      ans: 1,
+      exp: "The Salaf have three names: (1) Ahl as-Sunnah wa'l-Jama'ah — adherence to Sunnah and united in following it; (2) The Saved Sect — saved from the Fire, from the 73 sects hadith; (3) The Prevailing Group — will continue until the Hour, from the 'ta'ifah mansura' hadith."
+    },
+    {
+      q: "Which verse is evidence that following other than 'the way of the believers' (ijma') leads to Hell?",
+      opts: ["Al-Ahzab 33:36", "An-Nisa 4:115", "An-Nur 24:51", "Al-Hujurat 49:1"],
+      ans: 1,
+      exp: "An-Nisa 4:115: 'Whoever opposes the Messenger after guidance has become clear to him and follows other than the way of the believers — We will give him what he has taken and drive him into Hell.' This verse makes following the believers' consensus (ijma') binding."
+    },
+    {
+      q: "What is the role of reason (aql) in learning aqeedah, according to this section?",
+      opts: [
+        "Reason is the primary source — texts only confirm what reason concludes",
+        "Reason can grasp some general facts (Allah exists, is one etc.) but cannot reach the details — those come only from Quran and Sunnah",
+        "Reason has no role in aqeedah whatsoever",
+        "Reason and religious texts are completely equal sources"
+      ],
+      ans: 1,
+      exp: "Reason can comprehend some facts established in aqeedah (Allah exists, is one, all-knowing etc.) but cannot reach the details — because the details are learned only from the Quran and Sunnah. Reason has limits, especially regarding the unseen."
+    },
+    {
+      q: "What does Ahl as-Sunnah say when there appears to be a contradiction between a sound religious text and sound reasoning?",
+      opts: [
+        "The reasoning takes precedence because it is more certain",
+        "We set aside the text until scholars resolve the issue",
+        "It is impossible for sound text and sound reasoning to genuinely contradict — the apparent contradiction means the text is unsound or the reasoning is flawed",
+        "We accept both and acknowledge the mystery"
+      ],
+      ans: 2,
+      exp: "The foundational principle of Ahl as-Sunnah: it is impossible for a sound religious text and sound reasoning to genuinely contradict, because the One who created reason is the same One who sent down the revelation. Any apparent contradiction means either the text is not sound, or the reasoning is contaminated with desires and is flawed."
+    },
+    {
+      q: "What are the THREE principles of Ahl as-Sunnah for verifying issues of aqeedah?",
+      opts: [
+        "Follow the Quran only; Follow scholars; Follow the consensus of Muslims today",
+        "Submit to all texts (not cherry-picking); Understand texts holistically together; Hold fast only to Quran and Sunnah as sources",
+        "Use reason first; then Sunnah; then Quran",
+        "Follow the four madhabs; follow the majority; follow the senior scholars"
+      ],
+      ans: 1,
+      exp: "The three principles are: (1) Believe in and submit to ALL texts of Quran and Sunnah — not picking some and rejecting others; (2) Gather all texts on an issue and understand them together — not using one to contradict another; (3) Hold fast only to Quran and Sunnah as sources — not statements of shaykhs, dreams, or other non-revelatory sources."
+    },
+    {
+      q: "What does Principle 1 (submitting to all texts) imply practically? Choose all that are implied.",
+      opts: [
+        "Affirm what Allah affirmed, negate what He negated, keep quiet about what He kept quiet about",
+        "Follow scholars' opinions on matters the Quran is silent about",
+        "Use ijtihad freely on all issues including unseen matters",
+        "Accept hadith only if they are in both Bukhari and Muslim"
+      ],
+      ans: 0,
+      exp: "Principle 1 implies three things: (1) Affirm what Allah and His Messenger affirmed; (2) Negate what they negated; (3) Keep quiet about what they kept quiet about. Allah says: 'Do not pursue that of which you have no knowledge' (Al-Isra 17:36)."
+    },
+    {
+      q: "The Prophet ﷺ warned: 'The nations before you were doomed because of their quoting parts of the Books to contradict other parts.' Which principle of Ahl as-Sunnah does this support?",
+      opts: [
+        "Principle 1 — submitting to all texts",
+        "Principle 2 — understanding texts holistically together, not isolating one to contradict another",
+        "Principle 3 — holding fast only to Quran and Sunnah",
+        "The principle on reason vs. text"
+      ],
+      ans: 1,
+      exp: "This hadith supports Principle 2 — understanding all texts on an issue together. The warning is against isolating one text to contradict others. The Prophet ﷺ said: 'The Quran was not revealed so that parts could contradict other parts; rather parts confirm other parts.'"
+    },
+    {
+      q: "According to Principle 4, how must the texts of the Quran and Sunnah be understood?",
+      opts: [
+        "In accordance with the understanding of contemporary scholars",
+        "In accordance with the understanding of the Sahabah رضي الله عنهم",
+        "According to what each person finds most rational",
+        "In light of modern science and progress"
+      ],
+      ans: 1,
+      exp: "Principle 4 states that the texts of the Quran and sahih Sunnah must be understood in accordance with the understanding of the Sahabah. Those who impugn the Sahabah (like Kharijites and Rafidis) naturally disregard their understanding — which is why departing from it leads to deviation."
+    },
+    {
+      q: "The modern idea of 'reinterpreting the texts' (progressivism/modernism) claims we no longer need the Sahabah's understanding. Which of the following is NOT one of the four reasons it is rejected?",
+      opts: [
+        "It is a reprehensible innovation unknown to the best three generations",
+        "It leads to each reader creating his own meaning with no framework — pure distortion",
+        "It makes the study of Arabic grammar unnecessary",
+        "It opens the door to evil — texts become tools of whims and desires"
+      ],
+      ans: 2,
+      exp: "The four reasons it is rejected are: (a) innovation unknown to the best generations; (b) contradicts Quran and Sunnah; (c) distorts meaning — each reader invents their own interpretation; (d) opens door to evil. Making Arabic grammar unnecessary is not one of the listed reasons."
+    },
+    {
+      q: "Which verse warns that those who reject the Sahabah's way of belief are the 'foolish ones'?",
+      opts: ["An-Nisa 4:115", "Al-Baqarah 2:137", "Al-Baqarah 2:13", "Al-Ma'idah 5:13"],
+      ans: 2,
+      exp: "Al-Baqarah 2:13: 'And when it is said to them, \"Believe as the people have believed,\" they say, \"Should we believe as the foolish have believed?\" Unquestionably, it is they who are the foolish, but they know it not.' This establishes the Sahabah's belief as the standard."
+    },
+    {
+      q: "What is Principle 5 of Ahl as-Sunnah for verifying issues of aqeedah?",
+      opts: [
+        "Always give precedence to reason over Arabic language",
+        "Refer to the Arabic language to understand the intended meaning of texts when no other text explains it",
+        "Only scholars of fiqh can interpret Quranic language",
+        "The Arabic language is secondary to the opinions of the four madhabs"
+      ],
+      ans: 1,
+      exp: "Principle 5: Refer to the language of the Arabs to understand the intended meanings of the Quran and sahih Sunnah, when no other text explains the meaning. This is because the Quran was revealed in a clear Arabic language — 'Indeed, We have sent it down as an Arabic Qur'an that you might understand.' (Yusuf 12:2)"
+    },
+    {
+      q: "Umar ibn al-Khattab ؓ said: 'The knots of Islam will be undone one after another when...' How does this statement continue?",
+      opts: [
+        "...when the scholars differ among themselves",
+        "...when a new generation grows up in Islam who do not know what Jahiliyyah is",
+        "...when the Quran is no longer memorised",
+        "...when the ummah abandons jihad"
+      ],
+      ans: 1,
+      exp: "Umar ؓ said: 'The knots of Islam will be undone one after another when a new generation grows up in Islam who do not know what Jahiliyyah is.' This is why ignorance of sound aqeedah — and of what contradicts it — is the first and foundational cause of deviation."
+    },
+    {
+      q: "The Prophet ﷺ said: 'Allah will not take away knowledge by snatching it from the people.' How will knowledge be taken away?",
+      opts: [
+        "By destroying all the books of hadith",
+        "By taking away the scholars — until ignorant leaders give fatwas without knowledge, going astray and leading others astray",
+        "By the spread of foreign languages",
+        "By natural disasters that kill the Muslims"
+      ],
+      ans: 1,
+      exp: "This is the hadith of Abdullah ibn Amr (Bukhari & Muslim): Knowledge is removed by removing the scholars. When no scholar is left, people turn to ignorant leaders who issue fatwas without knowledge — they go astray and lead others astray. This is why following such leaders is a cause of deviation."
+    },
+    {
+      q: "Who was as-Samiri and why is he mentioned as an example of a 'promoter of evil'?",
+      opts: [
+        "A scholar who wrote false books of hadith",
+        "A man who made a golden calf for the Children of Israel while Musa ﷺ was away, leading them into idol worship",
+        "A ruler who persecuted the Muslims",
+        "A companion who later apostatised"
+      ],
+      ans: 1,
+      exp: "As-Samiri was a man who, while Musa ﷺ was on Jabal Tur, made a golden calf of gold and convinced the Children of Israel it was their god. A lowing sound came from it when the wind blew through it. Allah says: 'The Samiri has led them astray.' (Ta-Ha 20:85) He is a historical example of how leaders of misguidance lead entire communities away from Tawhid."
+    },
+    {
+      q: "What is 'exaggeration about the righteous' (Cause 4) and what is its Quranic precedent?",
+      opts: [
+        "Memorising too many of the righteous people's sayings",
+        "Praising them beyond their status — devotion to their tombs, offerings, vows, calling on their occupants; as the people of Nuh did with Wadd, Suwa', Yaghuth, Ya'uq and Nasr",
+        "Following their opinions in fiqh matters",
+        "Writing biographies that portray them as infallible"
+      ],
+      ans: 1,
+      exp: "Exaggeration about the righteous means raising them above their status by devoting worship to them — shrines, offerings, sacrifices, calling on them for help. Nuh 71:23 records the people of Nuh saying 'Never leave your gods: Wadd, Suwa', Yaghuth, Ya'uq and Nasr' — these were originally righteous men whom people later began to worship. The same happens with grave-worshippers today."
+    },
+    {
+      q: "What does At-Tawbah 9:31 ('They have taken their scholars and monks as lords besides Allah') mean according to this material?",
+      opts: [
+        "They literally worshipped their scholars as deities",
+        "They followed their scholars in making permissible what Allah prohibited and prohibiting what Allah permitted — with no evidence",
+        "They gave their scholars political authority",
+        "They treated their scholars' opinions as equal to the Quran in status"
+      ],
+      ans: 1,
+      exp: "Taking scholars as 'lords besides Allah' means following them in making halal haram and haram halal without any evidence or proof from the Quran and Sunnah. This is 'blind following' — Cause 5 of deviation. Adiy ibn Hatim explained this meaning directly to the Prophet ﷺ."
+    },
+    {
+      q: "Which verse warns that following paths other than Allah's straight path will cause separation from His way?",
+      opts: ["Al-Jathiyah 45:23", "An-Nahl 16:108", "Al-An'am 6:153", "Al-A'raf 7:179"],
+      ans: 2,
+      exp: "Al-An'am 6:153: 'And, moreover, this is My path, which is straight, so follow it; and do not follow other ways, for you will be separated from His way.' This is the evidence for Cause 6 — following paths of misguidance."
+    },
+    {
+      q: "Al-A'raf 7:179 describes people who 'have hearts with which they do not understand, eyes with which they do not see, ears with which they do not hear' and calls them 'more astray than livestock.' Which cause of deviation does this illustrate?",
+      opts: [
+        "Cause 3 — following whims and desires",
+        "Cause 5 — blind following",
+        "Cause 7 — failing to reflect on Quranic verses and Allah's signs",
+        "Cause 1 — ignorance of aqeedah"
+      ],
+      ans: 2,
+      exp: "This verse is evidence for Cause 7 — failing to reflect on the verses of the Quran and Allah's signs in the universe. The faculties of heart, eyes and ears are given for reflection and understanding — those who do not use them for this purpose are described as worse than livestock."
+    },
+    {
+      q: "How did the Prophet ﷺ define arrogance (Cause 8)?",
+      opts: [
+        "Showing off one's worship and good deeds",
+        "Rejecting the truth and scorning people",
+        "Claiming a higher status than one deserves",
+        "Disobeying parents and scholars"
+      ],
+      ans: 1,
+      exp: "'Arrogance is rejecting the truth and scorning people.' (Muslim) Rejecting the truth means being too arrogant to accept it; scorning people means looking down on them. Arrogance is the root cause — it led Iblees himself to refuse prostration before Adam ﷺ (Al-Baqarah 2:34)."
+    },
+    {
+      q: "Why is arrogance described as the 'head, source and foundation of evil'?",
+      opts: [
+        "Because it makes a person forget to pray",
+        "Because it was what caused Iblees to refuse Allah's command and become of the disbelievers",
+        "Because arrogant people spread lies",
+        "Because it leads to boasting about wealth"
+      ],
+      ans: 1,
+      exp: "Arrogance caused Iblees — the head and source of all evil — to turn away from the clear command of Allah. Allah says: 'He refused and was arrogant and became of the disbelievers.' (Al-Baqarah 2:34) It also caused disbelieving nations (Pharaoh's people, 'Aad) to reject the messengers."
+    },
+    {
+      q: "The Prophet ﷺ drew a straight line and lines to its sides and said there is a devil on every other path. Which verse did he then recite?",
+      opts: ["Al-A'raf 7:16-17", "Fatir 35:6", "Al-An'am 6:153", "Ibrahim 14:22"],
+      ans: 2,
+      exp: "He recited Al-An'am 6:153: 'And, moreover, this is My path, which is straight, so follow it; and do not follow other ways, for you will be separated from His way.' This hadith (Ahmad — sahih) visually demonstrates Cause 9 — the Shaytan sits on every other path calling people to it."
+    },
+    {
+      q: "On the Day of Judgement, the Shaytan will confess (Ibrahim 14:22). What will he say about his authority over humans?",
+      opts: [
+        "That he had complete authority over all who followed him",
+        "That he had no authority — he only invited and they responded voluntarily",
+        "That Allah gave him permission to mislead them",
+        "That he was forced to mislead by other devils"
+      ],
+      ans: 1,
+      exp: "Ibrahim 14:22: 'I had no authority over you except that I invited you, and you responded to me.' The Shaytan will absolve himself and blame those who followed him. This means following the Shaytan is always a choice — no one is forced. This is why Protection 5 (treating him as an enemy) is so essential."
+    },
+    {
+      q: "What is Protection 2 against deviation, and what Dajjal-related hadith supports it?",
+      opts: [
+        "Refraining from extremes; supported by the 'beware of going to extremes' hadith",
+        "Being cautious of and keeping far away from leaders of misguidance; supported by the hadith: 'Whoever hears about the Dajjal, let him keep away from him'",
+        "Seeking knowledge from scholars; supported by the 'when Allah wills good' hadith",
+        "Not following whims; supported by Al-Jathiyah 45:18"
+      ],
+      ans: 1,
+      exp: "Protection 2 is being cautious of and keeping far away from leaders of misguidance. The Prophet ﷺ said regarding the Dajjal: 'Whoever hears about the Dajjal, let him keep away from him — for by Allah a man may come to him thinking he is a believer, then end up following him because of his specious arguments.' (Abu Dawud — sahih)"
+    },
+    {
+      q: "What hadith indicates that seeking religious knowledge is itself a sign of Allah's goodness toward a person?",
+      opts: [
+        "'Seeking knowledge is an obligation upon every Muslim'",
+        "'When Allah wills good for a person, He grants him understanding of religion' (Agreed upon)",
+        "'The scholars are the inheritors of the prophets'",
+        "'Whoever treads a path of knowledge, Allah will ease for him the path to Paradise'"
+      ],
+      ans: 1,
+      exp: "'When Allah wills good for a person, He grants him understanding (fiqh) of religion.' (Agreed upon — Muawiyah ؓ) This hadith is evidence for Protection 3 — seeking knowledge from trustworthy scholars. Understanding of religion (fiqh al-din) is a gift and sign that Allah intends good for that person."
+    },
+    {
+      q: "Which of the 10 impacts of Rububiyah is expressed by saying 'Inna lillahi wa inna ilayhi raji'un' at times of loss?",
+      opts: ["Tawakkul", "Sincerity (Ikhlāṣ)", "Acceptance of Qadar", "Repentance"],
+      ans: 2,
+      exp: "Acceptance of Allah's will and decree (Qadar). Everything that happens is by His creation and control — this produces patience (ṣabr) and contentment (riḍā), expressed in 'Indeed we belong to Allah and to Him we will return' (al-Baqarah 2:155-156)."
+    },
+    {
+      q: "What is the difference between Allah's 'creation' and human 'creation'?",
+      opts: [
+        "There is no difference — humans can also create from nothing",
+        "Human creation is transformation of existing matter; Allah's creation is bringing from absolute nothing",
+        "Human creation is imperfect; Allah's creation is perfect",
+        "Allah uses angels to create; humans use their hands"
+      ],
+      ans: 1,
+      exp: "Creation attributed to humans means transformation — turning clay into a jug, wood into a wheel. Creation attributed to Allah means origination from nothing (ex nihilo). Allah creates by saying 'Be!' and it is. This is why the verse 'best of creators' (23:14) doesn't imply others share in divine creation."
+    },
+    {
+      q: "According to Ibn al-Qayyim, true Tawhid includes which of the following?",
+      opts: [
+        "Only affirming that Allah is the Creator and Sovereign",
+        "Loving Allah, submitting, humbling oneself, obeying completely, worshipping Him alone with sincere devotion",
+        "Memorizing the 99 names of Allah",
+        "Performing all five pillars of Islam"
+      ],
+      ans: 1,
+      exp: "Ibn al-Qayyim said Tawhid is not merely affirming Allah as Creator — it includes loving Allah, submitting, humbling oneself before Him, obeying completely, worshipping Him alone with sincere devotion, and seeking His pleasure in all one says and does. Tawhid is a total orientation of heart, tongue and limbs."
+    },
+    {
+      q: "The Prophet ﷺ said every child is born in a state of fitrah. What does this imply about atheism and shirk?",
+      opts: [
+        "They are the natural state of humanity",
+        "They are learned behaviors that override the innate disposition",
+        "They are only possible in non-Muslim societies",
+        "They are caused by lack of education"
+      ],
+      ans: 1,
+      exp: "The Prophet did not say 'or they make him a Muslim' because the child is already Muslim by nature. Atheism and shirk require external conditioning to override what's already there. Fitrah left alone naturally inclines toward Tawhid."
+    },
+    {
+      q: "Which prophetic miracle is cited as the Tangible Evidence #2?",
+      opts: [
+        "Answered prayers of believers",
+        "The splitting of the sea by Musa",
+        "The miracles of the Prophets — things beyond human capability caused by Allah",
+        "The fitrah of every newborn"
+      ],
+      ans: 2,
+      exp: "The second type of tangible evidence is the miracles of the Prophets — signs that are beyond human capability, caused by Allah to support His messengers. Examples: Musa splitting the sea, Isa raising the dead, Muhammad ﷺ splitting the moon. Each miracle points through the prophet back to Allah."
+    },
+    {
+      q: "What is the linguistic root of the word 'aqeedah' and what does it mean?",
+      opts: [
+        "From al-ilm — meaning knowledge",
+        "From al-aqd — meaning tying, securing and binding with strength",
+        "From al-aql — meaning reason and intellect",
+        "From al-ikhlas — meaning sincerity"
+      ],
+      ans: 1,
+      exp: "Aqeedah comes from al-aqd — tying, securing, binding with strength. Its opposite is hall (undoing). Like a firm knot in the heart — belief you are bound to, not casually holding. Same root as uqdat an-nikah (the marriage tie)."
+    },
+    {
+      q: "Which of the following is NOT one of the synonyms the salaf used for aqeedah?",
+      opts: ["Tawhid", "Sunnah", "Al-Fiqh al-Akbar", "Al-Ibadat"],
+      ans: 3,
+      exp: "The salaf used: Tawhid, Sunnah, Usul ad-Deen, al-Fiqh al-Akbar, Shariah, and Eeman — all as synonyms for aqeedah. Al-Ibadat (worship/acts of devotion) is not one of the synonyms mentioned."
+    },
+    {
+      q: "What does the text say is the consequence of NOT having sound aqeedah, as seen in wealthy societies today?",
+      opts: [
+        "Financial poverty and economic collapse",
+        "Military weakness and political instability only",
+        "Misery, suffering, widespread mental illness and rising suicide rates",
+        "Corruption of language and culture"
+      ],
+      ans: 2,
+      exp: "The text says aqeedah is more essential than air and water — without it a person cannot answer the greatest questions (Where did I come from? Why was I created? Where will I go?). The result is misery, widespread mental illness and rising suicide rates, even in wealthy 'advanced' countries."
+    },
+    {
+      q: "What does 'Taghut' mean according to the text?",
+      opts: [
+        "A type of polytheistic ritual",
+        "Anything or anyone worshipped besides Allah that approves of that worship",
+        "A category of major sins",
+        "False prophets only"
+      ],
+      ans: 1,
+      exp: "Taghut refers to anything and anyone that is worshipped besides Allah and approves of that. Every messenger called his people to 'Worship Allah and avoid Taghut' (an-Nahl 16:36) — this was the universal first call of all prophets."
+    },
+    {
+      q: "Which distinguishing feature of sound aqeedah means it does NOT change with time or rulers' desires?",
+      opts: ["It is clear", "It is based on proof", "It is unchanging", "It is moderate"],
+      ans: 2,
+      exp: "Sound aqeedah is unchanging — it does not alter or develop with the passage of time, and there is no room to add or subtract anything. Other religions were altered by the whims of rulers and monks. Islamic aqeedah is protected from distortion."
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  function startQuiz() {
+    current = 0; score = 0; answered = false;
+    document.getElementById('score-display').classList.remove('show');
+    document.getElementById('quiz-body').style.display = 'block';
+    renderQ();
+  }
+
+  function renderQ() {
+    answered = false;
+    const q = questions[current];
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('q-progress').textContent = `Question ${current + 1} of ${questions.length}`;
+    document.getElementById('q-next').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('q-feedback').textContent = '';
+
+    const opts = document.getElementById('q-options');
+    opts.innerHTML = '';
+    q.opts.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = o;
+      btn.onclick = () => selectAnswer(i);
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(i) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const opts = document.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById('q-feedback');
+
+    opts.forEach((o, idx) => {
+      o.style.pointerEvents = 'none';
+      if (idx === q.ans) o.classList.add('correct');
+      else if (idx === i) o.classList.add('wrong');
+    });
+
+    if (i === q.ans) {
+      score++;
+      fb.className = 'quiz-feedback show ok';
+      fb.textContent = '✓ Correct! ' + q.exp;
+    } else {
+      fb.className = 'quiz-feedback show no';
+      fb.textContent = '✗ Not quite. ' + q.exp;
+    }
+
+    document.getElementById('q-next').style.display = 'block';
+  }
+
+  document.getElementById('q-next').onclick = () => {
+    current++;
+    if (current >= questions.length) {
+      document.getElementById('quiz-body').style.display = 'none';
+      const sd = document.getElementById('score-display');
+      sd.classList.add('show');
+      document.getElementById('score-num').textContent = `${score}/${questions.length}`;
+      const pct = Math.round(score / questions.length * 100);
+      document.getElementById('score-msg').textContent =
+        pct === 100 ? 'Perfect! May Allah bless your knowledge. 🌟' :
+        pct >= 70 ? 'Very good! Review the ones you missed and revise again.' :
+        'Keep revising — you\'re making progress. Return to the sections above.';
+    } else {
+      renderQ();
+    }
+  };
+
+  startQuiz();
+</script>
+</body>
+</html>
